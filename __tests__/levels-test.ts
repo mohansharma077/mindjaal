@@ -10,7 +10,7 @@ import { LOOP_MIN, LOOP_START, nextLoopLength, TAIL_LEN } from '../src/levels/ch
 import { STAR_ANSWER } from '../src/levels/ch2/L12CountStars';
 import { canStack } from '../src/levels/ch1/L08Snowman';
 import { cutsCage } from '../src/levels/ch1/L09CagedBird';
-import { EDGES, SOLUTION, START } from '../src/levels/ch1/L10UntangleJaal';
+import { EDGES, SOLUTION, START } from '../src/levels/ch1/L10UntangleWeb';
 
 describe('level content', () => {
   it('has unique ids 1–30 in order, ten per chapter', () => {
@@ -18,23 +18,20 @@ describe('level content', () => {
     levels.forEach((l) => expect(l.chapter).toBe(Math.ceil(l.id / 10)));
   });
 
-  it('every chapter has a 2–3 line Makdi intro in both languages', () => {
+  it('every chapter has a 2–3 line Spindle intro', () => {
     expect(chapters).toHaveLength(5);
     chapters.forEach((c) => {
       expect(c.intro.length).toBeGreaterThanOrEqual(2);
       expect(c.intro.length).toBeLessThanOrEqual(3);
       c.intro.forEach((line) => {
-        expect(line.en.length).toBeGreaterThan(0);
-        expect(line.hi).toMatch(/[ऀ-ॿ]/);
+        expect(line.length).toBeGreaterThan(0);
       });
     });
   });
 
   it.each(levels.map((l) => [l.id, l] as const))('level %i follows the content rules', (_id, l) => {
-    expect(l.title.en.length).toBeGreaterThan(0);
-    expect(l.title.hi.length).toBeGreaterThan(0);
-    expect(l.prompt.en.length).toBeGreaterThan(0);
-    expect(l.prompt.hi).toMatch(/[\u0900-\u097F]/); // Devanagari
+    expect(l.title.length).toBeGreaterThan(0);
+    expect(l.prompt.length).toBeGreaterThan(0);
     expect(l.hints).toHaveLength(3);
     expect(l.wrongLines.length).toBeGreaterThanOrEqual(3);
     expect(l.wrongLines.length).toBeLessThanOrEqual(5);
@@ -70,7 +67,7 @@ describe('level mechanics', () => {
     expect(cutsCage({ x: 140, y: 280, w: 12, h: 90 })).toBe(false); // too narrow to cut 2 bars
   });
 
-  it('Untangle the Jaal starts tangled and is solvable', () => {
+  it('Untangle the Web starts tangled and is solvable', () => {
     expect(countCrossings(START.map((p) => p[0]), START.map((p) => p[1]), EDGES)).toBeGreaterThan(5);
     expect(countCrossings(SOLUTION.map((p) => p[0]), SOLUTION.map((p) => p[1]), EDGES)).toBe(0);
   });
@@ -129,5 +126,16 @@ describe('chapter 2 mechanics', () => {
     expect(nextLoopLength(LOOP_START, 60, [40, 40], 0.1)).toBeGreaterThan(LOOP_START);
     expect(nextLoopLength(LOOP_START, 60, [200, 40], 0.1)).toBe(LOOP_START); // one end only
     expect(nextLoopLength(LOOP_MIN, far, [200, 200], 1)).toBe(LOOP_MIN); // never below the knot
+  });
+});
+
+describe('English-only content', () => {
+  // MindJaal is an English-only international brand: no other scripts in player-facing text
+  const nonLatin = /[^\u0000-\u024F\u2000-\u206F\u2190-\u21FF\u2026\u00B7\u2022\u2192]/;
+  it('levels and chapters contain only English text', () => {
+    levels.forEach((l) => {
+      [l.title, l.prompt, ...l.hints, ...l.wrongLines].forEach((s) => expect(s).not.toMatch(nonLatin));
+    });
+    chapters.forEach((c) => [c.name, c.theme, ...c.intro].forEach((s) => expect(s).not.toMatch(nonLatin)));
   });
 });

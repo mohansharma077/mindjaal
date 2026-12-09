@@ -189,8 +189,8 @@ function ThirstyFlower({ host }: { host: LevelHost }) {
 export const level7: LevelDef = {
   id: 7,
   chapter: 1,
-  title: { en: 'Thirsty Flower', hi: 'प्यासा फूल' },
-  prompt: { en: 'Water the flower.', hi: 'फूल को पानी दो।' },
+  title: 'Thirsty Flower',
+  prompt: 'Water the flower.',
   hints: [
     'No watering can… but the sky holds plenty of water.',
     'Move the cloud. Then give it a good squeeze.',

@@ -28,7 +28,7 @@ interface Props {
  */
 export function TopBar({ levelId, chapter, statusIcon, onBack, onHint, onPause, onToggleMute }: Props) {
   const { t } = useT();
-  const dhaage = useGame((s) => s.dhaage);
+  const threads = useGame((s) => s.threads);
   const muted = useGame((s) => s.settings.muted);
 
   const dotRef = useRef<React.ComponentRef<typeof View>>(null);
@@ -55,10 +55,10 @@ export function TopBar({ levelId, chapter, statusIcon, onBack, onHint, onPause, 
 
       <Measured element="badge" swipeable>
         <PressableScale style={styles.badge} onPress={() => press('badge')} accessibilityLabel={`${t('level')} ${levelId}${chapter === 2 ? `, ${t('star')}` : ''}`}>
-          <AppText variant="bodyStrong" latin color={colors.gold}>
+          <AppText variant="bodyStrong" color={colors.gold}>
             {levelId}
           </AppText>
-          {/* Chapter mark: Gaanth levels carry a small star (Level 12 counts it). */}
+          {/* Chapter mark: Knot-chapter levels carry a small star (Level 12 counts it). */}
           {chapter === 2 && <Icon name="star" size={11} color={colors.gold} strokeWidth={2} />}
         </PressableScale>
       </Measured>
@@ -77,11 +77,11 @@ export function TopBar({ levelId, chapter, statusIcon, onBack, onHint, onPause, 
         </Measured>
       )}
 
-      <Measured element="dhaage">
-        <PressableScale style={[styles.dhaage, statusIcon && styles.dhaageTight]} onPress={() => press('dhaage')} accessibilityLabel={`${dhaage} ${t('dhaage')}`}>
+      <Measured element="threads">
+        <PressableScale style={[styles.threads, statusIcon && styles.threadsTight]} onPress={() => press('threads')} accessibilityLabel={`${threads} ${t('threads')}`}>
           <Icon name="spool" size={16} color={colors.gold} strokeWidth={1.6} />
-          <AppText variant="bodyStrong" latin>
-            {dhaage}
+          <AppText variant="bodyStrong">
+            {threads}
           </AppText>
         </PressableScale>
       </Measured>
@@ -176,10 +176,10 @@ const styles = StyleSheet.create({
     marginLeft: 2,
   },
   iconTight: { width: 34 },
-  dhaageTight: { paddingHorizontal: 3, gap: 3 },
+  threadsTight: { paddingHorizontal: 3, gap: 3 },
   status: { width: 26, height: 44, alignItems: 'center', justifyContent: 'center' },
   logoWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  dhaage: {
+  threads: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,

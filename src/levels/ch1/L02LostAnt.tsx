@@ -192,8 +192,8 @@ function LostAnt({ host }: { host: LevelHost }) {
 export const level2: LevelDef = {
   id: 2,
   chapter: 1,
-  title: { en: 'The Lost Ant', hi: 'खोई हुई चींटी' },
-  prompt: { en: 'Find the ant.', hi: 'चींटी को ढूँढो।' },
+  title: 'The Lost Ant',
+  prompt: 'Find the ant.',
   hints: [
     'Ants are famously small. Smaller than you think.',
     'Look closer. Much closer. The picnic can be zoomed.',

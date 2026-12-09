@@ -9,7 +9,7 @@ type RNView = React.ComponentRef<typeof View>;
 interface Props {
   size?: number;
   onPress?: () => void;
-  /** The dot of the "j" is Makdi, the weaver spider. */
+  /** The dot of the "j" is Spindle, the weaver spider. */
   onDotPress?: () => void;
   dotRef?: React.Ref<RNView>;
   onDotLayout?: () => void;
@@ -26,7 +26,7 @@ export function Logo({ size = 17, onPress, onDotPress, dotRef, onDotLayout }: Pr
   return (
     <View style={styles.row} accessible={false}>
       <Pressable onPress={onPress} accessibilityRole="header" accessibilityLabel="MindJaal" style={styles.row}>
-        <AppText latin style={[styles.word, { fontSize: size, lineHeight: size * 1.3 }]}>
+        <AppText style={[styles.word, { fontSize: size, lineHeight: size * 1.3 }]}>
           Mind
         </AppText>
         <View style={{ width: stemW + size * 0.08, height: size * 1.3 }}>
@@ -40,7 +40,7 @@ export function Logo({ size = 17, onPress, onDotPress, dotRef, onDotLayout }: Pr
             />
           </Canvas>
         </View>
-        <AppText latin style={[styles.word, { fontSize: size, lineHeight: size * 1.3, color: colors.gold }]}>
+        <AppText style={[styles.word, { fontSize: size, lineHeight: size * 1.3, color: colors.gold }]}>
           aal
         </AppText>
       </Pressable>
@@ -80,7 +80,7 @@ function DotRow({
 }) {
   return (
     <View style={styles.row} pointerEvents="box-none">
-      <AppText latin style={[styles.word, { fontSize: size, lineHeight: size * 1.3, opacity: 0 }]} pointerEvents="none">
+      <AppText style={[styles.word, { fontSize: size, lineHeight: size * 1.3, opacity: 0 }]} pointerEvents="none">
         Mind
       </AppText>
       <View style={{ width: stemW + size * 0.08, height: size * 1.3 }} pointerEvents="box-none">

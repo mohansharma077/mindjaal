@@ -1,8 +1,8 @@
-import { buyHint, HINT_COSTS, REWARDS, solveReward, START_DHAAGE } from '../src/game/economy';
+import { buyHint, HINT_COSTS, REWARDS, solveReward, START_THREADS } from '../src/game/economy';
 
 describe('hint economy', () => {
-  it('starts the player with 5 Dhaage and prices tiers 1/2/3', () => {
-    expect(START_DHAAGE).toBe(5);
+  it('starts the player with 5 Threads and prices tiers 1/2/3', () => {
+    expect(START_THREADS).toBe(5);
     expect(HINT_COSTS).toEqual([1, 2, 3]);
     expect(REWARDS.rewardedAd).toBe(3);
   });

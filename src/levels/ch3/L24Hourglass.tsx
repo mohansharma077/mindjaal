@@ -183,8 +183,8 @@ function Hourglass({ host }: { host: LevelHost }) {
 export const level24: LevelDef = {
   id: 24,
   chapter: 3,
-  title: { en: 'Hourglass', hi: 'रेत घड़ी' },
-  prompt: { en: 'Let the sand run.', hi: 'रेत को बहने दो।' },
+  title: 'Hourglass',
+  prompt: 'Let the sand run.',
   hints: [
     'All the sand is already at the bottom. Where would it have to be?',
     'Turn it over. The whole thing, phone included.',

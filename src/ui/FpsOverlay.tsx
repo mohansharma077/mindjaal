@@ -43,10 +43,10 @@ export function FpsOverlay() {
 
   return (
     <View style={styles.box} pointerEvents="none">
-      <AppText variant="caption" latin color={ui >= 55 ? colors.mint : colors.rose}>
+      <AppText variant="caption" color={ui >= 55 ? colors.mint : colors.rose}>
         UI {ui}
       </AppText>
-      <AppText variant="caption" latin color={js >= 55 ? colors.mint : colors.rose}>
+      <AppText variant="caption" color={js >= 55 ? colors.mint : colors.rose}>
         JS {js}
       </AppText>
     </View>

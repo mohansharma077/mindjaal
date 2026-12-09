@@ -208,8 +208,8 @@ function AppleTree({ host }: { host: LevelHost }) {
 export const level26: LevelDef = {
   id: 26,
   chapter: 3,
-  title: { en: 'Apple Tree', hi: 'सेब का पेड़' },
-  prompt: { en: 'Get the apple.', hi: 'सेब लो।' },
+  title: 'Apple Tree',
+  prompt: 'Get the apple.',
   hints: [
     'You can’t reach it. Could the tree bring it down to you?',
     'Trees drop fruit when they’re shaken. Your phone can shake too.',

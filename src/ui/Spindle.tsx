@@ -5,12 +5,12 @@ import { useGame } from '../state/store';
 import { colors } from '../theme';
 
 /**
- * Makdi: the tiny weaver spider who made the net. Drawn in code on a 120×160
+ * Spindle: the tiny weaver spider who made the net. Drawn in code on a 120×160
  * grid: she hangs from a golden thread, sways, blinks and waves a leg.
  *
  * `drop` (0..1) lowers her down her thread (for entrances).
  */
-export function Makdi({ size = 120, drop, wave = true }: { size?: number; drop?: SharedValue<number>; wave?: boolean }) {
+export function Spindle({ size = 120, drop, wave = true }: { size?: number; drop?: SharedValue<number>; wave?: boolean }) {
   const reduced = useGame((s) => s.settings.reducedMotion);
   const t = useSharedValue(0);
   useFrameCallback((f) => {

@@ -158,8 +158,8 @@ function Tile({ x, y, glow }: { x: SharedValue<number>; y: SharedValue<number>; 
 export const level19: LevelDef = {
   id: 19,
   chapter: 2,
-  title: { en: 'Make Seven Even', hi: 'सात को सम बनाओ' },
-  prompt: { en: 'Make seven an even number.', hi: 'सात को सम संख्या बनाओ।' },
+  title: 'Make Seven Even',
+  prompt: 'Make seven an even number.',
   hints: [
     'You can’t change the number. Can you change the word?',
     'The letter tiles move. One of them is in the way of an even.',

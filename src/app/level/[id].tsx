@@ -16,7 +16,7 @@ export default function LevelRoute() {
   const markIntroSeen = useGame((s) => s.markIntroSeen);
   if (!level) return <MissingLevel />;
   if (!isLevelPlayable(levelId, solvedSet(solved), availableLevelIds, unlockAll)) return <Redirect href="/map" />;
-  // Makdi introduces each chapter the first time any of its levels is opened.
+  // Spindle introduces each chapter the first time any of its levels is opened.
   if (!introsSeen.includes(level.chapter)) return <ChapterIntro chapter={level.chapter} onDone={() => markIntroSeen(level.chapter)} />;
   // `key` remounts the screen when Next replaces one level with another.
   return <LevelScreen key={levelId} level={level} daily={daily === '1'} />;

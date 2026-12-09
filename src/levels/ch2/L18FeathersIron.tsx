@@ -166,8 +166,8 @@ function FeathersIron({ host }: { host: LevelHost }) {
 export const level18: LevelDef = {
   id: 18,
   chapter: 2,
-  title: { en: 'Feathers or Iron', hi: 'पंख या लोहा' },
-  prompt: { en: 'Which is heavier: 1 kg of feathers or 1 kg of iron?', hi: 'कौन भारी है: 1 किलो पंख या 1 किलो लोहा?' },
+  title: 'Feathers or Iron',
+  prompt: 'Which is heavier: 1 kg of feathers or 1 kg of iron?',
   hints: [
     'Read the labels, not the shapes.',
     'Neither side is the answer. The scale itself can say “equal”.',

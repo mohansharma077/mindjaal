@@ -195,8 +195,8 @@ function Zz({ scene, x, clock, awake, phase }: {
 export const level23: LevelDef = {
   id: 23,
   chapter: 3,
-  title: { en: 'The Twins', hi: 'जुड़वाँ' },
-  prompt: { en: 'Wake up both babies.', hi: 'दोनों बच्चों को जगाओ।' },
+  title: 'The Twins',
+  prompt: 'Wake up both babies.',
   hints: [
     'Twins do everything together.',
     'Waking one at a time doesn’t work: the other is still asleep, so the first dozes off again.',

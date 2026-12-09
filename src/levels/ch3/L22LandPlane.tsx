@@ -197,8 +197,8 @@ function LandPlane({ host }: { host: LevelHost }) {
 export const level22: LevelDef = {
   id: 22,
   chapter: 3,
-  title: { en: 'Land the Plane', hi: 'विमान उतारो' },
-  prompt: { en: 'Land the plane.', hi: 'विमान को उतारो।' },
+  title: 'Land the Plane',
+  prompt: 'Land the plane.',
   statusIcon: 'plane',
   hints: [
     'The pilot is waiting for one particular mode before landing.',

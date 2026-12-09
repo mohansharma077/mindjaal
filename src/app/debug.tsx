@@ -39,7 +39,7 @@ export default function DebugMenu() {
   const insets = useSafeAreaInsets();
   const debug = useGame((s) => s.debug);
   const setDebug = useGame((s) => s.setDebug);
-  const addDhaage = useGame((s) => s.addDhaage);
+  const addThreads = useGame((s) => s.addThreads);
   const [, force] = useState(0);
   if (!__DEV__) return <Redirect href="/home" />;
 
@@ -62,8 +62,8 @@ export default function DebugMenu() {
             <Switch value={debug.fps} onValueChange={(v) => setDebug({ fps: v })} />
           </Row>
           <View style={styles.wrap}>
-            <Chip label="+10 Dhaage" onPress={() => addDhaage(10)} />
-            <Chip label="Dhaage → 0" onPress={() => addDhaage(-9999)} />
+            <Chip label="+10 Threads" onPress={() => addThreads(10)} />
+            <Chip label="Threads → 0" onPress={() => addThreads(-9999)} />
             <Chip label="Clear session" onPress={() => useGame.getState().clearSession()} />
           </View>
         </Section>
@@ -71,7 +71,7 @@ export default function DebugMenu() {
         <Section title="Jump to level">
           <View style={styles.wrap}>
             {levels.map((l) => (
-              <Chip key={l.id} label={`${l.id} · ${l.title.en}`} onPress={() => router.push(`/level/${l.id}`)} />
+              <Chip key={l.id} label={`${l.id} · ${l.title}`} onPress={() => router.push(`/level/${l.id}`)} />
             ))}
           </View>
         </Section>
@@ -105,7 +105,7 @@ export default function DebugMenu() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={styles.card}>
-      <AppText variant="label" color={colors.gold} latin>
+      <AppText variant="label" color={colors.gold}>
         {title}
       </AppText>
       {children}
@@ -116,7 +116,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <View style={styles.row}>
-      <AppText variant="body" latin>
+      <AppText variant="body">
         {label}
       </AppText>
       {children}
@@ -127,7 +127,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 function Chip({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <PressableScale style={styles.chip} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
-      <AppText variant="caption" latin>
+      <AppText variant="caption">
         {label}
       </AppText>
     </PressableScale>

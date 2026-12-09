@@ -157,8 +157,8 @@ function SleepyOwl({ host }: { host: LevelHost }) {
 export const level1: LevelDef = {
   id: 1,
   chapter: 1,
-  title: { en: 'Sleepy Owl', hi: 'नींद में उल्लू' },
-  prompt: { en: 'Wake up the owl.', hi: 'उल्लू को जगाओ।' },
+  title: 'Sleepy Owl',
+  prompt: 'Wake up the owl.',
   hints: [
     'Owls keep very particular hours.',
     'The owl will wake when it is night. Who controls the daylight here?',

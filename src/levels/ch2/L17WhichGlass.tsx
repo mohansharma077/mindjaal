@@ -255,8 +255,8 @@ function WhichGlass({ host }: { host: LevelHost }) {
 export const level17: LevelDef = {
   id: 17,
   chapter: 2,
-  title: { en: 'Which Glass Fills First?', hi: 'पहले कौन-सा गिलास भरेगा?' },
-  prompt: { en: 'Which glass fills first?', hi: 'कौन-सा गिलास पहले भरेगा?' },
+  title: 'Which Glass Fills First?',
+  prompt: 'Which glass fills first?',
   hints: [
     'Water can’t pass a rose plug.',
     'Trace every open path from the tank. The straight drop isn’t open.',

@@ -89,8 +89,8 @@ function OddOneOut({ host }: { host: LevelHost }) {
 export const level13: LevelDef = {
   id: 13,
   chapter: 2,
-  title: { en: 'Odd One Out', hi: 'अलग कौन' },
-  prompt: { en: 'Tap the odd one out.', hi: 'जो अलग है, उस पर टैप करो।' },
+  title: 'Odd One Out',
+  prompt: 'Tap the odd one out.',
   hints: [
     '“Odd” has more than one meaning.',
     'These circles are perfectly identical. Something else on the screen is odd, like a number.',

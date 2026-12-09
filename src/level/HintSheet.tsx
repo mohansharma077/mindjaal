@@ -21,11 +21,11 @@ interface Props {
 
 const tierLabels: UiKey[] = ['hintTier1', 'hintTier2', 'hintTier3'];
 
-/** Three-tier hint dialog. Tiers unlock in order and cost 1 / 2 / 3 Dhaage. */
+/** Three-tier hint dialog. Tiers unlock in order and cost 1 / 2 / 3 Threads. */
 export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
   const { t } = useT();
   const revealed = useGame((s) => s.hints[String(levelId)] ?? 0);
-  const dhaage = useGame((s) => s.dhaage);
+  const threads = useGame((s) => s.threads);
   const revealHint = useGame((s) => s.revealHint);
   const [error, setError] = useState<string | null>(null);
   const y = useSharedValue(500);
@@ -64,8 +64,8 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
           </AppText>
           <View style={styles.balance}>
             <Icon name="spool" size={16} color={colors.gold} />
-            <AppText variant="bodyStrong" latin color={colors.gold}>
-              {dhaage}
+            <AppText variant="bodyStrong" color={colors.gold}>
+              {threads}
             </AppText>
           </View>
         </View>
@@ -84,7 +84,7 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
                   {!open && (
                     <View style={styles.cost}>
                       <Icon name="spool" size={13} color={colors.mistDim} />
-                      <AppText variant="caption" latin color={colors.mistDim}>
+                      <AppText variant="caption" color={colors.mistDim}>
                         {cost}
                       </AppText>
                     </View>

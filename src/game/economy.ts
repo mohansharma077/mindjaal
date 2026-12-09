@@ -1,7 +1,7 @@
 /**
- * Dhaage (threads) economy. Pure functions so they are trivially unit-testable.
+ * Threads economy. Pure functions so they are trivially unit-testable.
  */
-export const START_DHAAGE = 5;
+export const START_THREADS = 5;
 
 /** Cost of hint tier 1, 2, 3 (tier 3 is the full answer). */
 export const HINT_COSTS = [1, 2, 3] as const;
@@ -43,10 +43,10 @@ export type BuyHintResult =
 
 /**
  * Attempt to reveal a hint tier.
- * @param balance current Dhaage
+ * @param balance current Threads
  * @param revealed how many tiers are already revealed for this level (0..3)
  * @param tier tier the player tapped
- * @param free some levels (e.g. the Jaal chapter) make hints free
+ * @param free some levels (e.g. The Net chapter) make hints free
  */
 export function buyHint(balance: number, revealed: number, tier: HintTier, free = false): BuyHintResult {
   if (tier <= revealed) return { ok: false, reason: 'owned' };

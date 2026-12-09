@@ -33,8 +33,6 @@ export const fonts = {
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemi: 'Inter_600SemiBold',
-  deva: 'NotoSansDevanagari_400Regular',
-  devaSemi: 'NotoSansDevanagari_600SemiBold',
 } as const;
 
 /** Spring used for all UI motion (stiffness ~300, damping ratio ~0.8). */

@@ -1,5 +1,4 @@
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { NotoSansDevanagari_400Regular, NotoSansDevanagari_600SemiBold } from '@expo-google-fonts/noto-sans-devanagari';
 import { Sora_600SemiBold, Sora_700Bold } from '@expo-google-fonts/sora';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -25,8 +24,6 @@ export default function RootLayout() {
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
-    NotoSansDevanagari_400Regular,
-    NotoSansDevanagari_600SemiBold,
   });
   const hydrated = useGame((s) => s.hydrated);
   const showFps = useGame((s) => s.debug.fps);

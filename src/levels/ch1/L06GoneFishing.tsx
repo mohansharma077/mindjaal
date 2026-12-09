@@ -216,8 +216,8 @@ function GoneFishing({ host }: { host: LevelHost }) {
 export const level6: LevelDef = {
   id: 6,
   chapter: 1,
-  title: { en: 'Gone Fishing', hi: 'मछली पकड़ो' },
-  prompt: { en: 'Catch a fish.', hi: 'एक मछली पकड़ो।' },
+  title: 'Gone Fishing',
+  prompt: 'Catch a fish.',
   hints: [
     'Fish are not impressed by bare metal.',
     'Every good angler baits the hook first. Something wriggly lives in that apple.',

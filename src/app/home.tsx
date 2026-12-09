@@ -18,9 +18,9 @@ import { Button, PressableScale } from '../ui/Pressable';
 
 export default function Home() {
   const insets = useSafeAreaInsets();
-  const { t, pick } = useT();
+  const { t } = useT();
   const solved = useGame((s) => s.solved);
-  const dhaage = useGame((s) => s.dhaage);
+  const threads = useGame((s) => s.threads);
   const streakState = useGame((s) => s.streak);
   const unlockAll = useGame((s) => s.debug.unlockAll);
   const name = useGame((s) => s.playerName);
@@ -53,16 +53,16 @@ export default function Home() {
       <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]}>
         <AmbientNet chapter={1} touch={touch} />
         <View style={styles.top}>
-          <View style={styles.pill} accessible accessibilityLabel={`${dhaage} ${t('dhaage')}`}>
+          <View style={styles.pill} accessible accessibilityLabel={`${threads} ${t('threads')}`}>
             <Icon name="spool" size={16} color={colors.gold} />
-            <AppText variant="bodyStrong" latin>
-              {dhaage}
+            <AppText variant="bodyStrong">
+              {threads}
             </AppText>
           </View>
           <View style={styles.row}>
             {__DEV__ && (
               <PressableScale style={styles.iconBtn} onPress={() => router.push('/debug')} accessibilityLabel="Debug menu">
-                <AppText variant="label" latin color={colors.mistDim}>
+                <AppText variant="label" color={colors.mistDim}>
                   DBG
                 </AppText>
               </PressableScale>
@@ -90,20 +90,20 @@ export default function Home() {
               style={styles.daily}
               onPress={() => router.push(`/level/${daily.id}?daily=1`)}
               accessibilityRole="button"
-              accessibilityLabel={`${t('dailyTrap')}: ${pick(daily.title)}. ${streak} ${t('streak')}`}
+              accessibilityLabel={`${t('dailyTrap')}: ${daily.title}. ${streak} ${t('streak')}`}
             >
               <View style={{ flex: 1, gap: 4 }}>
                 <AppText variant="label" color={colors.gold}>
                   {t('dailyTrap')}
                 </AppText>
-                <AppText variant="title">{pick(daily.title)}</AppText>
+                <AppText variant="title">{daily.title}</AppText>
                 <AppText variant="caption" color={colors.mistDim}>
                   {dailyDone ? t('dailySolved') : t('dailyPlay')}
                 </AppText>
               </View>
               <View style={styles.streak}>
                 <Icon name="flame" size={22} color={streak > 0 ? colors.gold : colors.mistFaint} />
-                <AppText variant="title" latin>
+                <AppText variant="title">
                   {streak}
                 </AppText>
               </View>

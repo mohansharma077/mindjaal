@@ -216,8 +216,8 @@ function Snowman({ host }: { host: LevelHost }) {
 export const level8: LevelDef = {
   id: 8,
   chapter: 1,
-  title: { en: 'Snowman', hi: 'बर्फ़ का पुतला' },
-  prompt: { en: 'Build the snowman.', hi: 'बर्फ़ का पुतला बनाओ।' },
+  title: 'Snowman',
+  prompt: 'Build the snowman.',
   hints: [
     'Every snowman needs a solid foundation.',
     'Biggest at the bottom, smallest on top. And every face needs a nose: who has a carrot?',

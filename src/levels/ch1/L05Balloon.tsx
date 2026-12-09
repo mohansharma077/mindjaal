@@ -141,8 +141,8 @@ function Balloon({ host }: { host: LevelHost }) {
 export const level5: LevelDef = {
   id: 5,
   chapter: 1,
-  title: { en: 'Balloon', hi: 'गुब्बारा' },
-  prompt: { en: 'Pop the balloon.', hi: 'गुब्बारा फोड़ो।' },
+  title: 'Balloon',
+  prompt: 'Pop the balloon.',
   hints: [
     'No pin? Balloons have another weakness.',
     'Every balloon has a limit. What if it got bigger… and bigger?',

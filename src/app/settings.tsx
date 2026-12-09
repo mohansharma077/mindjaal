@@ -58,31 +58,6 @@ export default function SettingsScreen() {
 
         <View style={styles.card}>
           <AppText variant="label" color={colors.mistDim}>
-            {t('language')}
-          </AppText>
-          <View style={styles.segment}>
-            {(['en', 'hi'] as const).map((lang) => {
-              const active = settings.language === lang;
-              return (
-                <PressableScale
-                  key={lang}
-                  onPress={() => setSetting('language', lang)}
-                  style={[styles.segBtn, active && styles.segActive]}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
-                  accessibilityLabel={lang === 'en' ? 'English' : 'हिन्दी'}
-                >
-                  <AppText variant="bodyStrong" latin={lang === 'en'} color={active ? colors.ink : colors.mist} style={lang === 'hi' ? { fontFamily: fonts.devaSemi } : undefined}>
-                    {lang === 'en' ? 'English' : 'हिन्दी'}
-                  </AppText>
-                </PressableScale>
-              );
-            })}
-          </View>
-        </View>
-
-        <View style={styles.card}>
-          <AppText variant="label" color={colors.mistDim}>
             {t('playerName')}
           </AppText>
           <TextInput

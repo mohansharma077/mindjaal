@@ -174,8 +174,8 @@ function StubbornRock({ host }: { host: LevelHost }) {
 export const level4: LevelDef = {
   id: 4,
   chapter: 1,
-  title: { en: 'Stubborn Rock', hi: 'ज़िद्दी पत्थर' },
-  prompt: { en: 'The key is under the rock.', hi: 'चाबी पत्थर के नीचे है।' },
+  title: 'Stubborn Rock',
+  prompt: 'The key is under the rock.',
   hints: [
     'Muscles won’t do it. Physics might.',
     '“Give me a lever long enough…” There’s a plank and a log right there.',

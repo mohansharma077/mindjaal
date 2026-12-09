@@ -1,7 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { SharedValue } from 'react-native-reanimated';
 import type { ChapterId } from '../theme';
-import type { Localized } from '../i18n';
 import type { HapticsApi } from '../services/haptics';
 import type { Sfx } from '../services/audio';
 import type { Emitter } from './emitter';
@@ -64,8 +63,8 @@ export interface GameUiApi {
 export interface LevelDef {
   id: number;
   chapter: ChapterId;
-  title: Localized;
-  prompt: Localized;
+  title: string;
+  prompt: string;
   /** Three tiers: nudge, strong hint, full answer (+ touch-only alternative). */
   hints: [string, string, string];
   /** Short canonical answer, used in docs and tests. */
@@ -78,7 +77,7 @@ export interface LevelDef {
   /** Describes the level's custom solve flourish. */
   flourish: string;
   /** Colours one word of the prompt (matched without punctuation). Prompt words are tappable. */
-  promptTint?: { word: Localized; color: string };
+  promptTint?: { word: string; color: string };
   /** True if the level cannot be solved without sight (noted in hint 3 for TalkBack). */
   visualOnly?: boolean;
   /** A status icon the top bar shows for this level; it can be dragged into the scene. */

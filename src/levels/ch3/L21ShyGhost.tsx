@@ -192,8 +192,8 @@ function ShyGhost({ host }: { host: LevelHost }) {
 export const level21: LevelDef = {
   id: 21,
   chapter: 3,
-  title: { en: 'The Shy Ghost', hi: 'शर्मीला भूत' },
-  prompt: { en: 'Get the ghost out of the closet.', hi: 'भूत को अलमारी से बाहर निकालो।' },
+  title: 'The Shy Ghost',
+  prompt: 'Get the ghost out of the closet.',
   hints: [
     'He’s shy. He won’t come out while anyone is watching.',
     'Stop watching. Really stop: leave the game for a moment, then come back.',

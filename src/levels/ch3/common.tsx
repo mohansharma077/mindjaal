@@ -7,13 +7,13 @@ import type { LevelHost } from '../../engine/types';
 import { useT } from '../../i18n';
 import { colors, radius } from '../../theme';
 import { AppText } from '../../ui/AppText';
-import { Makdi } from '../../ui/Makdi';
+import { Spindle } from '../../ui/Spindle';
 import { Button } from '../../ui/Pressable';
 import { Sky } from '../art';
 
 export { inRect, SceneText } from '../ch2/common';
 
-/** Yantra's teal machine-night: every Chapter 3 scene sits on this. */
+/** The Machine chapter's teal night: every Chapter 3 scene sits on this. */
 export function TealSky({ opacity }: { opacity?: number }) {
   return <Sky top="#0B2530" bottom="#134049" opacity={opacity} />;
 }
@@ -48,7 +48,7 @@ export function useDeviceEvent<K extends keyof DeviceEvents>(host: LevelHost, ty
 }
 
 /**
- * The in-context permission ask: Makdi explains first, the system dialog
+ * The in-context permission ask: Spindle explains first, the system dialog
  * comes only after "Allow". "Not now" points to the touch-only way.
  */
 export function PermissionAsk({ title, body, allow, notNow, onAllow, onNotNow }: {
@@ -62,8 +62,8 @@ export function PermissionAsk({ title, body, allow, notNow, onAllow, onNotNow }:
   return (
     <Animated.View entering={FadeIn.duration(350)} exiting={FadeOut.duration(200)} style={styles.scrim}>
       <View style={styles.card} accessibilityViewIsModal>
-        <View style={styles.makdi}>
-          <Makdi size={70} wave={false} />
+        <View style={styles.spindle}>
+          <Spindle size={70} wave={false} />
         </View>
         <AppText variant="title" center accessibilityRole="header">
           {title}
@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     gap: 10,
   },
-  makdi: { alignItems: 'center', height: 76, overflow: 'hidden' },
+  spindle: { alignItems: 'center', height: 76, overflow: 'hidden' },
 });

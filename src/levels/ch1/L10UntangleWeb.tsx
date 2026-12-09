@@ -33,7 +33,7 @@ interface NetRope extends Rope {
   lastHum: number;
 }
 
-function UntangleJaal({ host }: { host: LevelHost }) {
+function UntangleWeb({ host }: { host: LevelHost }) {
   const scene = useScene();
   const clock = useSceneClock(host.frozen);
   const burst = useParticles(clock);
@@ -199,8 +199,8 @@ function UntangleJaal({ host }: { host: LevelHost }) {
 export const level10: LevelDef = {
   id: 10,
   chapter: 1,
-  title: { en: 'Untangle the Jaal', hi: 'जाल सुलझाओ' },
-  prompt: { en: 'Untangle the net.', hi: 'जाल को सुलझाओ।' },
+  title: 'Untangle the Web',
+  prompt: 'Untangle the net.',
   hints: [
     'Rose, dashed threads cross another thread. Solid gold ones are free.',
     'Start with the knot that has the most threads and give it room. Work outward.',
@@ -210,10 +210,10 @@ export const level10: LevelDef = {
   capabilities: ['drag'],
   wrongLines: [
     'The net hums in disagreement.',
-    'Still tangled. Makdi would be proud of this knot.',
+    'Still tangled. Spindle would be proud of this knot.',
     'Threads crossing threads crossing threads.',
   ],
   idle: 'Threads sag and sway under rope physics; knots pulse softly; taut threads hum.',
   flourish: 'Every thread flushes mint, the knots burst into light and the whole net glows.',
-  Content: UntangleJaal,
+  Content: UntangleWeb,
 };

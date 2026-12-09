@@ -113,9 +113,9 @@ function PushButton({ x, y, press, green }: { x: number; y: number; press: Share
 export const level15: LevelDef = {
   id: 15,
   chapter: 2,
-  title: { en: 'Green Button', hi: 'हरा बटन' },
-  prompt: { en: 'Tap the green button.', hi: 'हरे बटन को दबाओ।' },
-  promptTint: { word: { en: 'green', hi: 'हरे' }, color: GREEN },
+  title: 'Green Button',
+  prompt: 'Tap the green button.',
+  promptTint: { word: 'green', color: GREEN },
   hints: [
     'There is something green on this screen. It isn’t in the picture.',
     'Read the question. One word in it is a different colour.',

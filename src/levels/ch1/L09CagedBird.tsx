@@ -169,8 +169,8 @@ function CagedBird({ host }: { host: LevelHost }) {
 export const level9: LevelDef = {
   id: 9,
   chapter: 1,
-  title: { en: 'Caged Bird', hi: 'पिंजरे का पंछी' },
-  prompt: { en: 'Free the bird.', hi: 'पंछी को आज़ाद करो।' },
+  title: 'Caged Bird',
+  prompt: 'Free the bird.',
   hints: [
     'If there’s no door… who says you can’t make one?',
     'Your finger can cut. Doors are usually rectangular.',

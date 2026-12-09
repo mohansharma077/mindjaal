@@ -231,8 +231,8 @@ function Vampire({ host }: { host: LevelHost }) {
 export const level27: LevelDef = {
   id: 27,
   chapter: 3,
-  title: { en: 'The Vampire', hi: 'पिशाच' },
-  prompt: { en: 'Let the vampire come out.', hi: 'पिशाच को बाहर आने दो।' },
+  title: 'The Vampire',
+  prompt: 'Let the vampire come out.',
   hints: [
     'He hates light. When does a vampire go out?',
     'Make it night. Your phone has a dark side, and a light sensor near the top.',

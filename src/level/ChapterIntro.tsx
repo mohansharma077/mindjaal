@@ -9,16 +9,16 @@ import { haptics } from '../services/haptics';
 import { chapterHues, colors, radius, type ChapterId } from '../theme';
 import { AmbientNet } from '../ui/AmbientNet';
 import { AppText } from '../ui/AppText';
-import { Makdi } from '../ui/Makdi';
+import { Spindle } from '../ui/Spindle';
 import { Button, PressableScale } from '../ui/Pressable';
 
 /**
- * Makdi's chapter intro: she drops down her thread and says 2–3 short lines.
+ * Spindle's chapter intro: she drops down her thread and says 2–3 short lines.
  * Tap to advance; Skip at any time. Shown once per chapter.
  */
 export function ChapterIntro({ chapter, onDone }: { chapter: ChapterId; onDone(): void }) {
   const insets = useSafeAreaInsets();
-  const { t, pick } = useT();
+  const { t } = useT();
   const meta = chapters[chapter - 1];
   const lines = meta.intro;
   const [i, setI] = useState(0);
@@ -41,25 +41,25 @@ export function ChapterIntro({ chapter, onDone }: { chapter: ChapterId; onDone()
   return (
     <View style={styles.root}>
       <AmbientNet chapter={chapter} intensity={0.8} />
-      <Pressable style={StyleSheet.absoluteFill} onPress={advance} accessibilityRole="button" accessibilityLabel={pick(lines[i])} accessibilityHint={last ? undefined : t('tapToContinue')} />
+      <Pressable style={StyleSheet.absoluteFill} onPress={advance} accessibilityRole="button" accessibilityLabel={lines[i]} accessibilityHint={last ? undefined : t('tapToContinue')} />
       <View style={[styles.content, { paddingTop: insets.top + 56, paddingBottom: insets.bottom + 32 }]} pointerEvents="box-none">
           <Animated.View entering={FadeInDown.duration(600).delay(150)} style={styles.head} pointerEvents="none">
             <AppText variant="label" color={hue} center>
-              {t('chapter')} {chapter} · {pick(meta.subtitle)}
+              {t('chapter')} {chapter}
             </AppText>
             <AppText variant="hero" center>
-              {pick(meta.name)}
+              {meta.name}
             </AppText>
           </Animated.View>
 
-          <View style={styles.makdi} pointerEvents="none">
-            <Makdi size={150} drop={drop} />
+          <View style={styles.spindle} pointerEvents="none">
+            <Spindle size={150} drop={drop} />
           </View>
 
           <View style={styles.bubbleWrap} pointerEvents="none">
             <Animated.View key={i} entering={FadeIn.duration(450)} exiting={FadeOut.duration(150)} style={[styles.bubble, { borderColor: hue + '55' }]}>
               <AppText variant="body" center style={styles.line}>
-                {pick(lines[i])}
+                {lines[i]}
               </AppText>
             </Animated.View>
             <View style={styles.dots}>
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   content: { flex: 1, alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 28 },
   head: { gap: 4, alignItems: 'center' },
-  makdi: { alignItems: 'center', marginTop: -10 },
+  spindle: { alignItems: 'center', marginTop: -10 },
   bubbleWrap: { alignItems: 'center', gap: 14, minHeight: 130, justifyContent: 'flex-start', alignSelf: 'stretch' },
   bubble: {
     alignSelf: 'stretch',

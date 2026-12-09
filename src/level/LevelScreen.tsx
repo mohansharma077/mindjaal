@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { deviceEvents, gameUiEvents, gameUiRects } from '../engine/events';
 import type { GameUiApi, LevelDef, LevelHost } from '../engine/types';
 import { levelAfter } from '../game/progression';
-import { pick, translate, useT } from '../i18n';
+import { translate, useT } from '../i18n';
 import { availableLevelIds } from '../levels';
 import { playSfx } from '../services/audio';
 import { haptics } from '../services/haptics';
@@ -25,7 +25,7 @@ type Overlay = 'none' | 'hint' | 'pause';
 
 export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean }) {
   const insets = useSafeAreaInsets();
-  const { t, lang } = useT();
+  const { t } = useT();
   const startSession = useGame((s) => s.startSession);
   const reducedMotionSetting = useGame((s) => s.settings.reducedMotion);
   const initialWrong = useGame.getState().session?.levelId === level.id ? useGame.getState().session!.wrong : 0;
@@ -145,14 +145,14 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
   };
 
   const share = async () => {
-    const title = pick(lang, level.title);
+    const title = level.title;
     const tries = wrongRef.current + 1;
     try {
       await Share.share({
-        message: translate(lang, 'shareText', {
+        message: translate('shareText', {
           title,
           n: tries,
-          tries: translate(lang, tries === 1 ? 'tryWord' : 'triesWord'),
+          tries: translate(tries === 1 ? 'tryWord' : 'triesWord'),
         }),
       });
     } catch {
@@ -169,7 +169,7 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
         <TopBar levelId={level.id} chapter={level.chapter} statusIcon={level.statusIcon} onBack={goBack} onHint={openHint} onPause={openPause} onToggleMute={toggleMute} />
         <Animated.View entering={FadeIn.duration(400)} style={styles.promptWrap}>
           <Measured element="prompt">
-            <Prompt text={pick(lang, level.prompt)} tint={level.promptTint ? { word: pick(lang, level.promptTint.word), color: level.promptTint.color } : undefined} />
+            <Prompt text={level.prompt} tint={level.promptTint ? { word: level.promptTint.word, color: level.promptTint.color } : undefined} />
           </Measured>
           <Measured element="counter" style={styles.counterWrap}>
             <View style={styles.counter} accessible accessibilityLabel={`${t('wrongCounter')}: ${wrong}`}>
@@ -178,7 +178,7 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
               ))}
               {wrong === 0 && <View style={[styles.counterDot, styles.counterDotEmpty]} />}
               {wrong > 8 && (
-                <AppText variant="caption" latin color={colors.rose}>
+                <AppText variant="caption" color={colors.rose}>
                   +{wrong - 8}
                 </AppText>
               )}
@@ -208,7 +208,7 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
       )}
       {outcome && (
         <SolveOverlay
-          title={pick(lang, level.title)}
+          title={level.title}
           tries={wrong + 1}
           outcome={outcome}
           reducedMotion={reducedMotionSetting}
@@ -222,7 +222,7 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
   );
 }
 
-const bare = (w: string) => w.replace(/[.,!?।:;“”"']/g, '').toLowerCase();
+const bare = (w: string) => w.replace(/[.,!?:;“”"']/g, '').toLowerCase();
 
 /** The level prompt. Every word is a real, tappable element (some levels hide answers here). */
 function Prompt({ text, tint }: { text: string; tint?: { word: string; color: string } }) {

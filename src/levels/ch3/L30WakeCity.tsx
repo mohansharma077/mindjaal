@@ -296,8 +296,8 @@ function WakeCity({ host }: { host: LevelHost }) {
 export const level30: LevelDef = {
   id: 30,
   chapter: 3,
-  title: { en: 'Wake the City', hi: 'शहर जगाओ' },
-  prompt: { en: 'Wake up the city.', hi: 'शहर को जगाओ।' },
+  title: 'Wake the City',
+  prompt: 'Wake up the city.',
   hints: [
     'The train can’t arrive: it doesn’t fit. Then the station bell has to ring.',
     'Make the screen wider so the whole train fits. Then use a button on the side of your phone.',

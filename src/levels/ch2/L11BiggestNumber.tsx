@@ -124,8 +124,8 @@ function BiggestNumber({ host }: { host: LevelHost }) {
 export const level11: LevelDef = {
   id: 11,
   chapter: 2,
-  title: { en: 'Biggest Number', hi: 'सबसे बड़ी संख्या' },
-  prompt: { en: 'Tap the biggest number.', hi: 'सबसे बड़ी संख्या पर टैप करो।' },
+  title: 'Biggest Number',
+  prompt: 'Tap the biggest number.',
   hints: [
     '“Biggest” can be measured in more than one way.',
     'Don’t compare values. Compare sizes. Look behind the cards.',

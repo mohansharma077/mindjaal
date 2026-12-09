@@ -45,7 +45,7 @@ export type GameUiElement =
   | 'badge'
   | 'logo'
   | 'logoDot'
-  | 'dhaage'
+  | 'threads'
   | 'mute'
   | 'pause'
   | 'hint'

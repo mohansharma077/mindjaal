@@ -227,8 +227,8 @@ function PourTea({ host }: { host: LevelHost }) {
 export const level25: LevelDef = {
   id: 25,
   chapter: 3,
-  title: { en: 'Pour the Tea', hi: 'चाय डालो' },
-  prompt: { en: 'Fill the cup.', hi: 'कप भरो।' },
+  title: 'Pour the Tea',
+  prompt: 'Fill the cup.',
   hints: [
     'Kettles pour when you tip them. What could tip this one?',
     'The kettle leans the way your phone leans.',

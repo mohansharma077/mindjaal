@@ -229,8 +229,8 @@ function DarkLantern({ host }: { host: LevelHost }) {
 export const level3: LevelDef = {
   id: 3,
   chapter: 1,
-  title: { en: 'Dark Lantern', hi: 'बुझी लालटेन' },
-  prompt: { en: 'Light the lantern.', hi: 'लालटेन जलाओ।' },
+  title: 'Dark Lantern',
+  prompt: 'Light the lantern.',
   hints: [
     'No matches, no lighter… but the ground has something older.',
     'Flint makes sparks. Strike one stone against the other, hard.',

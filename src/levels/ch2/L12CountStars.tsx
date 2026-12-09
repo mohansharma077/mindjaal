@@ -125,8 +125,8 @@ function CountStars({ host }: { host: LevelHost }) {
 export const level12: LevelDef = {
   id: 12,
   chapter: 2,
-  title: { en: 'Count the Stars', hi: 'तारे गिनो' },
-  prompt: { en: 'How many stars are there?', hi: 'कितने तारे हैं?' },
+  title: 'Count the Stars',
+  prompt: 'How many stars are there?',
   hints: [
     'The question doesn’t say “in the sky”.',
     'Look at the whole screen, including the bar at the very top.',

@@ -3,7 +3,7 @@ import { Text, type TextStyle } from 'react-native';
 import { colors, fonts } from '../../theme';
 import { Sky } from '../art';
 
-/** Gaanth's violet night: every Chapter 2 scene sits on this. */
+/** The Knot chapter's violet night: every Chapter 2 scene sits on this. */
 export function VioletSky() {
   return <Sky top="#1A1540" bottom="#2E2259" />;
 }

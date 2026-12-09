@@ -284,8 +284,8 @@ function BirthdayCake({ host }: { host: LevelHost }) {
 export const level14: LevelDef = {
   id: 14,
   chapter: 2,
-  title: { en: 'Birthday Cake', hi: 'जन्मदिन का केक' },
-  prompt: { en: 'Cut the cake into 8 equal pieces with only 3 cuts.', hi: 'सिर्फ़ 3 कट में केक के 8 बराबर टुकड़े करो।' },
+  title: 'Birthday Cake',
+  prompt: 'Cut the cake into 8 equal pieces with only 3 cuts.',
   hints: [
     'You don’t have to cut only from above.',
     'Two crossing cuts make four pieces. What if every piece had a top and a bottom half?',

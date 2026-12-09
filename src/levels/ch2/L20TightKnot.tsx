@@ -340,8 +340,8 @@ function TightKnot({ host }: { host: LevelHost }) {
 export const level20: LevelDef = {
   id: 20,
   chapter: 2,
-  title: { en: 'The Tight Knot', hi: 'कसी हुई गाँठ' },
-  prompt: { en: 'Untie the knot.', hi: 'गाँठ खोलो।' },
+  title: 'The Tight Knot',
+  prompt: 'Untie the knot.',
   hints: [
     'Pulling a knot only ever makes it tighter.',
     'Push, don’t pull: bring both rope ends right up to the knot and the loop grows.',

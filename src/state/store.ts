@@ -1,18 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { buyHint, START_DHAAGE, solveReward, type BuyHintResult, type HintTier } from '../game/economy';
+import { buyHint, START_THREADS, solveReward, type BuyHintResult, type HintTier } from '../game/economy';
 import { completeDaily, dayKey, type StreakState } from '../game/daily';
 import { chaptersPlayed } from '../game/progression';
 
-export type Language = 'en' | 'hi';
 
 export interface Settings {
   sound: boolean;
   music: boolean;
   haptics: boolean;
   reducedMotion: boolean;
-  language: Language;
   /** The in-game mute button in the level top bar (silences everything). */
   muted: boolean;
 }
@@ -38,8 +36,8 @@ export interface SolveOutcome {
   dailyCompleted: boolean;
 }
 
-interface Data {
-  dhaage: number;
+export interface Data {
+  threads: number;
   solved: Record<string, SolvedRecord>;
   /** Hint tiers revealed per level (0..3). */
   hints: Record<string, number>;
@@ -48,7 +46,7 @@ interface Data {
   streak: StreakState;
   session: ActiveSession | null;
   onboarded: boolean;
-  /** Chapters whose Makdi intro has been shown. */
+  /** Chapters whose Spindle intro has been shown. */
   introsSeen: number[];
   debug: { unlockAll: boolean; fps: boolean };
 }
@@ -56,7 +54,7 @@ interface Data {
 interface Actions {
   recordSolve(levelId: number, wrong: number, isDaily: boolean, now?: Date): SolveOutcome;
   revealHint(levelId: number, tier: HintTier, free?: boolean): BuyHintResult;
-  addDhaage(n: number): void;
+  addThreads(n: number): void;
   setSetting<K extends keyof Settings>(key: K, value: Settings[K]): void;
   setPlayerName(name: string): void;
   startSession(levelId: number, daily: boolean): void;
@@ -71,10 +69,10 @@ interface Actions {
 export type GameState = Data & Actions & { hydrated: boolean };
 
 const initialData: Data = {
-  dhaage: START_DHAAGE,
+  threads: START_THREADS,
   solved: {},
   hints: {},
-  settings: { sound: true, music: true, haptics: true, reducedMotion: false, language: 'en', muted: false },
+  settings: { sound: true, music: true, haptics: true, reducedMotion: false, muted: false },
   playerName: '',
   streak: { streak: 0, lastDay: null },
   session: null,
@@ -100,7 +98,7 @@ export const useGame = create<GameState>()(
         const earned = solveReward({ firstSolve, firstTry, dailyFirstToday: dailyCompleted });
         const tries = wrong + 1;
         set({
-          dhaage: s.dhaage + earned,
+          threads: s.threads + earned,
           solved: {
             ...s.solved,
             [key]: prev && prev.tries <= tries ? prev : { tries, firstTry: firstTry || !!prev?.firstTry, at: now.getTime() },
@@ -113,12 +111,12 @@ export const useGame = create<GameState>()(
       revealHint(levelId, tier, free = false) {
         const s = get();
         const key = String(levelId);
-        const result = buyHint(s.dhaage, s.hints[key] ?? 0, tier, free);
-        if (result.ok) set({ dhaage: result.balance, hints: { ...s.hints, [key]: result.revealed } });
+        const result = buyHint(s.threads, s.hints[key] ?? 0, tier, free);
+        if (result.ok) set({ threads: result.balance, hints: { ...s.hints, [key]: result.revealed } });
         return result;
       },
 
-      addDhaage: (n) => set((s) => ({ dhaage: Math.max(0, s.dhaage + n) })),
+      addThreads: (n) => set((s) => ({ threads: Math.max(0, s.threads + n) })),
       setSetting: (key, value) => set((s) => ({ settings: { ...s.settings, [key]: value } })),
       setPlayerName: (name) => set({ playerName: name.slice(0, 24) }),
       startSession: (levelId, daily) =>
@@ -142,20 +140,8 @@ export const useGame = create<GameState>()(
     }),
     {
       name: 'mindjaal-v1',
-      version: 2,
-      // v2 adds introsSeen: chapters a player already played skip Makdi's intro.
-      migrate: (persisted, from) => {
-        const p = (persisted ?? {}) as Partial<Data>;
-        if (from < 2) {
-          // never let a migration bug cost a player their save
-          try {
-            p.introsSeen = chaptersPlayed(Object.keys(p.solved ?? {}).map(Number));
-          } catch {
-            p.introsSeen = [];
-          }
-        }
-        return p as GameState;
-      },
+      version: 3,
+      migrate: (persisted, from) => migrateSave(persisted, from) as GameState,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ hydrated: _h, ...rest }) => {
         const data: Partial<GameState> = {};
@@ -175,3 +161,27 @@ export function solvedSet(solved: Record<string, SolvedRecord>): Set<number> {
 
 /** Read settings outside React (services). */
 export const getSettings = () => useGame.getState().settings;
+
+/**
+ * Upgrades a saved game from an older version. Never throws: a migration bug
+ * must not cost a player their save.
+ * v2 adds introsSeen (chapters already played skip Spindle's intro).
+ * v3 renames the currency dhaage → threads and drops the language setting.
+ */
+export function migrateSave(persisted: unknown, from: number): Partial<Data> {
+  const p = (persisted ?? {}) as Partial<Data> & { dhaage?: number };
+  if (from < 2) {
+    try {
+      p.introsSeen = chaptersPlayed(Object.keys(p.solved ?? {}).map(Number));
+    } catch {
+      p.introsSeen = [];
+    }
+  }
+  if (from < 3) {
+    // an old balance always wins over a default one
+    if (typeof p.dhaage === 'number') p.threads = p.dhaage;
+    delete p.dhaage;
+    if (p.settings) delete (p.settings as Partial<Data['settings']> & { language?: string }).language;
+  }
+  return p;
+}

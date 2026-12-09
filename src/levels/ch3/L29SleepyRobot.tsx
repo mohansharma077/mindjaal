@@ -183,8 +183,8 @@ function SleepyRobot({ host }: { host: LevelHost }) {
 export const level29: LevelDef = {
   id: 29,
   chapter: 3,
-  title: { en: 'Sleepy Robot', hi: 'नींद में रोबोट' },
-  prompt: { en: 'The robot needs power.', hi: 'रोबोट को बिजली चाहिए।' },
+  title: 'Sleepy Robot',
+  prompt: 'The robot needs power.',
   statusIcon: 'battery',
   hints: [
     'He’s not tired. He’s flat. Where does your phone get its power?',

@@ -171,8 +171,8 @@ function HiddenCat({ host }: { host: LevelHost }) {
 export const level16: LevelDef = {
   id: 16,
   chapter: 2,
-  title: { en: 'Hidden Cat', hi: 'छिपी बिल्ली' },
-  prompt: { en: 'Find the cat.', hi: 'बिल्ली ढूँढो।' },
+  title: 'Hidden Cat',
+  prompt: 'Find the cat.',
   hints: [
     'No cat is drawn here. But one is written.',
     'Read the signs slowly. A cat can hide inside a word.',

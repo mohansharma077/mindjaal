@@ -2,7 +2,7 @@
  * The constellation-net level map: world-space layout (pure, testable).
  * Each chapter is a region of the net: nine knots on a ring around the
  * chapter's boss knot (level 10, 20, …). The path climbs from Chapter 1 at
- * the bottom to Jaal at the top, zig-zagging so each region has room.
+ * the bottom to The Net at the top, zig-zagging so each region has room.
  */
 export const WORLD = { w: 900, h: 2350 };
 export const RING_R = 150;

@@ -42,7 +42,7 @@ function BirthdayCandle({ host }: { host: LevelHost }) {
   const swipes = useSharedValue<number[]>([]); // scene-clock times of recent fast swipes
   const amp = host.reducedMotion ? 0.3 : 1;
 
-  // Ask in context: Makdi explains first, the system dialog only follows "Allow".
+  // Ask in context: Spindle explains first, the system dialog only follows "Allow".
   const asking = mic.permission === 'undetermined' && !dismissed;
   const deniedAtStart = mic.permission === 'denied' && !dismissed;
   useEffect(() => {
@@ -195,8 +195,8 @@ function BirthdayCandle({ host }: { host: LevelHost }) {
 export const level28: LevelDef = {
   id: 28,
   chapter: 3,
-  title: { en: 'Birthday Candle', hi: 'जन्मदिन की मोमबत्ती' },
-  prompt: { en: 'Blow out the candle.', hi: 'मोमबत्ती बुझाओ।' },
+  title: 'Birthday Candle',
+  prompt: 'Blow out the candle.',
   hints: [
     'How do you put out a birthday candle? Do exactly that.',
     'Your phone has a microphone at the bottom. It can feel your breath.',

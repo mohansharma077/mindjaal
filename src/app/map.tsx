@@ -43,7 +43,7 @@ const KNOT_POS = Array.from({ length: CHAPTER_COUNT * 10 }, (_, i) => knotPositi
  */
 export default function MapScreen() {
   const insets = useSafeAreaInsets();
-  const { t, pick } = useT();
+  const { t } = useT();
   const solvedRec = useGame((s) => s.solved);
   const unlockAll = useGame((s) => s.debug.unlockAll);
   const reduced = useGame((s) => s.settings.reducedMotion);
@@ -266,13 +266,13 @@ export default function MapScreen() {
                     <React.Fragment key={ch.id}>
                       <View style={[styles.chapterLabel, { left: c.x - 110, top: c.y - RING_R - 108 }]} pointerEvents="none">
                         <AppText variant="label" center color={unlocked ? hue : colors.mistFaint}>
-                          {t('chapter')} {ch.id} · {pick(ch.subtitle)}
+                          {t('chapter')} {ch.id}
                         </AppText>
                         <AppText variant="display" center color={unlocked ? colors.mist : colors.mistFaint}>
-                          {pick(ch.name)}
+                          {ch.name}
                         </AppText>
                         <AppText variant="caption" center color={colors.mistDim}>
-                          {unlocked ? `${count} / 10 · ${pick(ch.theme)}` : t('locked')}
+                          {unlocked ? `${count} / 10 · ${ch.theme}` : t('locked')}
                         </AppText>
                       </View>
                       {levelsInChapter(ch.id).map((id) => {
@@ -360,7 +360,7 @@ function KnotNode({ id, boss, state, x, y, label }: { id: number; boss: boolean;
         {state === 'locked' ? (
           <LockGlyph />
         ) : (
-          <AppText variant="bodyStrong" latin color={fg}>
+          <AppText variant="bodyStrong" color={fg}>
             {id}
           </AppText>
         )}
