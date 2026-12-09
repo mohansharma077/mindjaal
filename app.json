@@ -1,25 +1,57 @@
 {
   "expo": {
-    "name": "mindjaal",
+    "name": "MindJaal",
     "slug": "mindjaal",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindjaal.game",
+      "requireFullScreen": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0F1E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mindjaal.game"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "MindJaal listens for a soft blow on the microphone in one puzzle. Audio is measured on-device and never recorded or uploaded."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "MindJaal uses motion to let you tilt, shake and flip the phone in a few puzzles."
+        }
+      ],
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "PORTRAIT_UP"
+        }
+      ]
+    ],
+    "scheme": "mindjaal",
+    "backgroundColor": "#0B0F1E",
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }
