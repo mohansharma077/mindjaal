@@ -20,6 +20,7 @@ import { colors, radius, spring } from '../theme';
 import { AppText } from '../ui/AppText';
 import { Button } from '../ui/Pressable';
 import { Icon } from '../ui/Icon';
+import { Spindle } from '../ui/Spindle';
 
 interface Props {
   title: string;
@@ -47,6 +48,7 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
   const taut = useSharedValue(reducedMotion ? 1 : 0);
   const untie = useSharedValue(reducedMotion ? 1 : 0);
   const card = useSharedValue(reducedMotion ? 0 : 420);
+  const buddyDrop = useSharedValue(reducedMotion ? 1 : 0);
   const [cardVisible, setCardVisible] = useState(reducedMotion);
   const cy = h * 0.4;
 
@@ -72,6 +74,7 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
       });
     });
     card.value = withDelay(1250, withSpring(0, spring));
+    buddyDrop.value = withDelay(1500, withSpring(1, { damping: 9, stiffness: 120 }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -118,6 +121,10 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
       </Canvas>
 
       <Animated.View style={[styles.card, cardStyle]} accessibilityViewIsModal accessible={false}>
+        {/* Spindle drops down her thread onto the card and cheers */}
+        <View style={styles.buddy} pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants">
+          <Spindle size={84} wave={false} mood="cheer" drop={buddyDrop} />
+        </View>
         <AppText variant="label" color={colors.mint}>
           {t('solved')}
         </AppText>
@@ -161,6 +168,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  buddy: { position: 'absolute', top: -92, left: 0, right: 0, alignItems: 'center' },
   earned: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
   actions: { flexDirection: 'row', gap: 12, marginTop: 14, alignSelf: 'stretch' },
   half: { flex: 1 },

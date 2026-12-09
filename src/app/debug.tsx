@@ -10,6 +10,9 @@ import { AmbientNet } from '../ui/AmbientNet';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
 import { PressableScale } from '../ui/Pressable';
+import { Spindle, type SpindleMood } from '../ui/Spindle';
+
+const MOODS: SpindleMood[] = ['calm', 'giggle', 'point', 'sleep', 'cheer'];
 
 /** Every simulated device event, so device-trick levels are testable on an emulator. */
 const SIMULATIONS: { label: string; fire: () => void }[] = [
@@ -65,6 +68,19 @@ export default function DebugMenu() {
             <Chip label="+10 Threads" onPress={() => addThreads(10)} />
             <Chip label="Threads → 0" onPress={() => addThreads(-9999)} />
             <Chip label="Clear session" onPress={() => useGame.getState().clearSession()} />
+          </View>
+        </Section>
+
+        <Section title="Spindle moods">
+          <View style={styles.moods}>
+            {MOODS.map((m) => (
+              <View key={m} style={styles.mood}>
+                <Spindle size={100} mood={m} wave={m === 'calm'} />
+                <AppText variant="caption" color={colors.mistDim}>
+                  {m}
+                </AppText>
+              </View>
+            ))}
           </View>
         </Section>
 
@@ -135,6 +151,8 @@ function Chip({ label, onPress }: { label: string; onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
+  moods: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-around", rowGap: 4 },
+  mood: { alignItems: 'center' },
   root: { flex: 1, backgroundColor: colors.ink },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 },
   iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
