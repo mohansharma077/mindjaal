@@ -34,7 +34,7 @@ function SleepyRobot({ host }: { host: LevelHost }) {
     charge.set(withTiming(1, { duration: 1600 }));
     awake.set(withSequence(withTiming(0, { duration: 900 }), withSpring(1, { stiffness: 120, damping: 8 })));
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.5 });
+      host.audio.play('ding', { volume: 0.5 });
       host.haptics.click();
       burst.burst(180, 230, { count: 34, speed: 130, life: 1.2 });
     }, 1500);

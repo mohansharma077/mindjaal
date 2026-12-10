@@ -39,7 +39,7 @@ function DarkLantern({ host }: { host: LevelHost }) {
     if (n === STRIKES_NEEDED) host.whisper('One spark stayed alive…');
   };
   const onLit = () => {
-    host.audio.play('chime', { volume: 0.4, rate: 1.5 });
+    host.audio.play('ding', { volume: 0.4, rate: 1.5 });
     host.haptics.heavy();
     sparks.burst(LANTERN.x, LANTERN.y + 10, { count: 40, speed: 160, life: 1.1, size: 2.4 });
     setTimeout(() => host.onSolved(), 1500);

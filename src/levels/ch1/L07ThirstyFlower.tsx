@@ -33,7 +33,7 @@ function ThirstyFlower({ host }: { host: LevelHost }) {
     host.haptics.lowTick();
     if (hit) {
       setTimeout(() => {
-        host.audio.play('chime', { volume: 0.35, rate: 1.2 });
+        host.audio.play('ding', { volume: 0.35, rate: 1.2 });
         host.haptics.click();
       }, 900);
       setTimeout(() => host.onSolved(), 2200);

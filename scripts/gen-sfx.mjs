@@ -185,6 +185,15 @@ wav('pluck', reverb(pluck(392, 0.9, 0.48), 0.18, 0.9, 0.5), 0.7);
   wav('chime', reverb(o, 0.35, 1.1, 1.2), 0.85);
 }
 
+// ding: a level's own "that worked" moment. One soft, round bell note (A5)
+// with a short tail, so it sits under the solve chime instead of competing.
+{
+  const o = buf(0.8);
+  bell(o, 0, 880, 1, 0.22, 0.2);
+  bell(o, 0, 1318.51, 0.3, 0.12, 0.1); // a fifth above, faint
+  wav('ding', reverb(o, 0.15, 0.8, 0.3), 0.45);
+}
+
 // star1-3: the stars stamping onto the Solved card, each a step up (A5, C#6, E6)
 [880, 1108.73, 1318.51].forEach((f, k) => {
   const o = buf(0.9);

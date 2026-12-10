@@ -46,7 +46,7 @@ function LandPlane({ host }: { host: LevelHost }) {
       burst.burst(TOUCHDOWN.x + 20, TOUCHDOWN.y + 8, { count: 14, speed: 60, angle: Math.PI, spread: 1.2, life: 0.6, gravity: 60 });
     }, 1700);
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.5 });
+      host.audio.play('ding', { volume: 0.5 });
       host.haptics.click();
       burst.burst(STOP.x, STOP.y - 20, { count: 30, speed: 120, life: 1.1 });
     }, 2900);

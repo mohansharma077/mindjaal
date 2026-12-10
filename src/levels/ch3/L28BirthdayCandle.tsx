@@ -57,7 +57,7 @@ function BirthdayCandle({ host }: { host: LevelHost }) {
     smoke.set(withTiming(1, { duration: 2200 }));
     host.audio.play('whoosh', { volume: 0.5, rate: 1.2 });
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.5 });
+      host.audio.play('ding', { volume: 0.5 });
       host.haptics.click();
       burst.burst(180, 300, { count: 36, speed: 130, life: 1.2 });
     }, 600);

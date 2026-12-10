@@ -48,7 +48,7 @@ function GreenButton({ host }: { host: LevelHost }) {
         host.audio.play('pop', { volume: 0.5 });
         host.haptics.click();
         setTimeout(() => {
-          host.audio.play('chime', { volume: 0.5 });
+          host.audio.play('ding', { volume: 0.5 });
           BUTTONS.forEach((b) => burst.burst(b.x + B.w / 2, b.y + B.h / 2, { count: 10, speed: 90, life: 0.9, size: 2.5 }));
         }, 600);
         setTimeout(() => host.onSolved(), 1700);

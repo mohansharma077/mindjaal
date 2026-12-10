@@ -50,7 +50,7 @@ function AppleTree({ host }: { host: LevelHost }) {
   const pick = () => {
     done.set(true);
     picked.set(withTiming(1, { duration: 500 }));
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     burst.burst(ax.get(), ay.get(), { count: 30, speed: 110, life: 1.1 });
     setTimeout(() => host.onSolved(), 1500);

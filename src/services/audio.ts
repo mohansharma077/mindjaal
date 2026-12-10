@@ -18,6 +18,7 @@ const SOURCES = {
   star2: require('../../assets/sfx/star2.wav'),
   star3: require('../../assets/sfx/star3.wav'),
   coin: require('../../assets/sfx/coin.wav'),
+  ding: require('../../assets/sfx/ding.wav'),
 } as const;
 
 export type Sfx = keyof typeof SOURCES;
@@ -80,5 +81,5 @@ export function playSfx(name: Sfx, opts: { volume?: number; rate?: number; force
 
 /** Warm up the most common sounds so the first tap has no latency. */
 export function preloadSfx(): void {
-  (['pluck', 'wrong', 'chime', 'tick', 'star1', 'star2', 'star3', 'coin'] as Sfx[]).forEach((n) => pool(n));
+  (['pluck', 'wrong', 'chime', 'ding', 'tick', 'star1', 'star2', 'star3', 'coin'] as Sfx[]).forEach((n) => pool(n));
 }

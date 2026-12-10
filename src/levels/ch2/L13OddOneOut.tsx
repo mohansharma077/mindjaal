@@ -34,7 +34,7 @@ function OddOneOut({ host }: { host: LevelHost }) {
         if (!isOddLevelNumber(host.levelId)) return;
         done.set(true);
         fly.set(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.cubic) }));
-        host.audio.play('chime', { volume: 0.5, rate: 1.05 });
+        host.audio.play('ding', { volume: 0.5, rate: 1.05 });
         host.haptics.click();
         CIRCLES.forEach((c) => burst.burst(c.x, c.y, { count: 6, speed: 50, life: 0.8, size: 2 }));
         setTimeout(() => host.onSolved(), 1700);

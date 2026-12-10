@@ -58,7 +58,7 @@ function Snowman({ host }: { host: LevelHost }) {
   const onGift = () => {
     host.audio.play('pluck', { rate: 1.4 });
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.4, rate: 1.1 });
+      host.audio.play('ding', { volume: 0.4, rate: 1.1 });
       host.haptics.click();
       sparkle.burst(STACK_X, STACK_Y[2], { count: 36, speed: 120, life: 1.2, size: 2.2 });
     }, 900);

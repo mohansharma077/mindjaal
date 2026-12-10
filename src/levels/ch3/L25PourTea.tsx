@@ -55,7 +55,7 @@ function PourTea({ host }: { host: LevelHost }) {
 
   const spill = () => host.onWrong(undefined, 'Steady! That’s the table, not the cup.');
   const solve = () => {
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     burst.burst(CUP.x, CUP.top - 10, { count: 30, speed: 100, life: 1.2, angle: -Math.PI / 2, spread: 1.6 });
     setTimeout(() => host.onSolved(), 1700);

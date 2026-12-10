@@ -49,7 +49,7 @@ function CountStars({ host }: { host: LevelHost }) {
     host.onWrong({ x, y }, line);
   };
   const solve = (i: number) => {
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     burst.burst(choiceX(i), CHOICE_Y, { count: 30, speed: 130, life: 1 });
     SCENE_STARS.forEach(([x, y]) => burst.burst(x, y, { count: 8, speed: 60, life: 0.9, size: 2 }));

@@ -122,7 +122,7 @@ function TightKnot({ host }: { host: LevelHost }) {
   const solve = () => {
     host.audio.play('whoosh', { volume: 0.5 });
     host.haptics.crescendo();
-    setTimeout(() => host.audio.play('chime', { volume: 0.55 }), 350);
+    setTimeout(() => host.audio.play('ding', { volume: 0.55 }), 350);
     setTimeout(() => host.onSolved(), 2000);
   };
   const sparkAt = (x: number, y: number) => burst.burst(x, y, { count: 40, speed: 150, life: 1.2 });

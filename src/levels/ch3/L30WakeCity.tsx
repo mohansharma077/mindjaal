@@ -119,7 +119,7 @@ function WakeCity({ host }: { host: LevelHost }) {
   const ring = () => {
     if (done.get()) return;
     swing.set(withSequence(withTiming(1, { duration: 140 }), withSpring(0, { stiffness: 60, damping: 3 })));
-    host.audio.play('chime', { volume: 0.6, rate: 0.8 });
+    host.audio.play('ding', { volume: 0.6, rate: 0.8 });
     if (!arrived.get()) {
       host.onWrong(undefined, 'The bell rings for arrivals. Nothing has arrived.');
       return;
@@ -127,7 +127,7 @@ function WakeCity({ host }: { host: LevelHost }) {
     done.set(true);
     lights.set(withTiming(1, { duration: 2600, easing: Easing.in(Easing.quad) }));
     host.haptics.click();
-    setTimeout(() => host.audio.play('chime', { volume: 0.5, rate: 1.2 }), 900);
+    setTimeout(() => host.audio.play('ding', { volume: 0.5, rate: 1.2 }), 900);
     setTimeout(() => burst.burst(BELL.x, BELL.y, { count: 44, speed: 160, life: 1.4 }), 1800);
     setTimeout(() => host.onSolved(), 3400);
   };

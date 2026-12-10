@@ -53,7 +53,7 @@ function MakeSevenEven({ host }: { host: LevelHost }) {
   const solve = () => {
     host.audio.play('whoosh', { volume: 0.4 });
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.5 });
+      host.audio.play('ding', { volume: 0.5 });
       host.haptics.click();
       burst.burst(180, T.y + T.h / 2, { count: 36, speed: 140, life: 1.1 });
     }, 450);

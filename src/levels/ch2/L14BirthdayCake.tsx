@@ -73,7 +73,7 @@ function BirthdayCake({ host }: { host: LevelHost }) {
   };
   const wrong = (msg: string) => host.onWrong(undefined, msg);
   const solve = () => {
-    host.audio.play('chime', { volume: 0.55 });
+    host.audio.play('ding', { volume: 0.55 });
     host.haptics.crescendo();
     burst.burst(CAKE.x, SIDE.top - 30, { count: 40, speed: 150, life: 1.2, angle: -Math.PI / 2, spread: Math.PI * 1.4, gravity: 140 });
     setTimeout(() => host.onSolved(), 1900);

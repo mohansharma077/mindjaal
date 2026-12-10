@@ -48,7 +48,7 @@ function Twins({ host }: { host: LevelHost }) {
     awake1.set(withSpring(1));
     happy.set(withTiming(1, { duration: 500 }));
     spin.set(withTiming(6, { duration: 2400 }));
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     BABIES.forEach((b) => burst.burst(b.x, b.y - 30, { count: 22, speed: 110, life: 1.1 }));
     setTimeout(() => host.onSolved(), 1900);

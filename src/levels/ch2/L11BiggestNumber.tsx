@@ -52,7 +52,7 @@ function BiggestNumber({ host }: { host: LevelHost }) {
 
   const wrongCard = (i: number, x: number, y: number) => host.onWrong({ x, y }, CARD_LINES[CARDS[i].value]);
   const solve = () => {
-    host.audio.play('chime', { volume: 0.5, rate: 0.85 });
+    host.audio.play('ding', { volume: 0.5, rate: 0.85 });
     host.haptics.click();
     burst.burst(180, 220, { count: 40, speed: 160, life: 1.2, size: 3 });
     setTimeout(() => host.onSolved(), 1500);

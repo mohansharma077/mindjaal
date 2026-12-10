@@ -38,7 +38,7 @@ function FeathersIron({ host }: { host: LevelHost }) {
   const wrong = (side: number, x: number, y: number) =>
     host.onWrong({ x, y }, side < 0 ? 'Fluffy, yes. Lighter? No.' : 'Iron feels heavier. It isn’t.');
   const solve = () => {
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     burst.burst(PIVOT.x, PIVOT.y, { count: 34, speed: 130, life: 1.1 });
     setTimeout(() => host.onSolved(), 1600);

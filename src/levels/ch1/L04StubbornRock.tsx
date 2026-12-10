@@ -50,7 +50,7 @@ function StubbornRock({ host }: { host: LevelHost }) {
     host.audio.play('rumble');
     host.haptics.heavy();
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.35, rate: 1.3 });
+      host.audio.play('ding', { volume: 0.35, rate: 1.3 });
       sparkle.burst(250, 430, { count: 26, speed: 90, life: 1, size: 2, gravity: -40 });
     }, 700);
     setTimeout(() => host.onSolved(), 1900);

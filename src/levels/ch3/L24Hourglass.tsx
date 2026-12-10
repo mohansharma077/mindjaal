@@ -37,7 +37,7 @@ function Hourglass({ host }: { host: LevelHost }) {
     host.haptics.tick();
   };
   const finish = () => {
-    host.audio.play('chime', { volume: 0.5 });
+    host.audio.play('ding', { volume: 0.5 });
     host.haptics.click();
     burst.burst(C.x, C.y + BULB - 20, { count: 30, speed: 110, life: 1.1 });
     setTimeout(() => host.onSolved(), 1400);

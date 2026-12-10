@@ -33,7 +33,7 @@ function ShyGhost({ host }: { host: LevelHost }) {
     out.set(withSpring(1, { stiffness: 60, damping: 10 }));
     host.audio.play('whoosh', { volume: 0.5, rate: 1.3 });
     setTimeout(() => {
-      host.audio.play('chime', { volume: 0.5 });
+      host.audio.play('ding', { volume: 0.5 });
       host.haptics.click();
       burst.burst(270, 250, { count: 30, speed: 110, life: 1.1 });
     }, 500);

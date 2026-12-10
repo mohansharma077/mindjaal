@@ -53,7 +53,7 @@ function UntangleWeb({ host }: { host: LevelHost }) {
   };
   const lowTick = () => host.haptics.lowTick();
   const onSolve = () => {
-    host.audio.play('chime', { volume: 0.5, rate: 0.9 });
+    host.audio.play('ding', { volume: 0.5, rate: 0.9 });
     host.haptics.heavy();
     for (let i = 0; i < N; i++) burst.burst(nx.value[i], ny.value[i], { count: 12, speed: 90, life: 1, size: 2 });
     setTimeout(() => host.onSolved(), 1700);
