@@ -101,7 +101,7 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
       if (earned) {
         timers.push(
           setTimeout(() => {
-            playSfx('pluck', { volume: 0.7, rate: 1 + i * 0.25 });
+            playSfx((['star1', 'star2', 'star3'] as const)[i]);
             haptics.tick();
           }, STAR_AT + i * 260 + 60),
         );
@@ -113,7 +113,7 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
       timers.push(
         setTimeout(() => {
           setShownEarned(n);
-          playSfx('tick', { volume: 0.5, rate: 1 + n * 0.08 });
+          playSfx('coin', { volume: 0.8, rate: Math.min(1.5, 1 + (n - 1) * 0.06) });
         }, COUNT_AT + (n - 1) * 140),
       );
     }

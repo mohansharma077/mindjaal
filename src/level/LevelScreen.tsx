@@ -63,7 +63,7 @@ export function LevelScreen({ level, daily }: { level: LevelDef; daily: boolean 
       setWrong(wrongRef.current);
       useGame.getState().setSessionWrong(wrongRef.current);
       haptics.thud();
-      playSfx('thud', { volume: 0.8 });
+      playSfx('wrong', { volume: 0.8 });
       if (at) feedback.current?.ripple(at.x, at.y);
       spindle.react(moodAfterWrong(wrongRef.current));
       const lines = level.wrongLines;

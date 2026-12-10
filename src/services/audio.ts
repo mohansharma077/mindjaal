@@ -13,6 +13,11 @@ const SOURCES = {
   splash: require('../../assets/sfx/splash.wav'),
   tick: require('../../assets/sfx/tick.wav'),
   rumble: require('../../assets/sfx/rumble.wav'),
+  wrong: require('../../assets/sfx/wrong.wav'),
+  star1: require('../../assets/sfx/star1.wav'),
+  star2: require('../../assets/sfx/star2.wav'),
+  star3: require('../../assets/sfx/star3.wav'),
+  coin: require('../../assets/sfx/coin.wav'),
 } as const;
 
 export type Sfx = keyof typeof SOURCES;
@@ -40,7 +45,9 @@ function pool(name: Sfx) {
   }
   if (p.players.length < VOICES) {
     try {
-      p.players.push(createAudioPlayer(SOURCES[name]));
+      const player = createAudioPlayer(SOURCES[name]);
+      player.shouldCorrectPitch = false; // a faster rate should also play higher, like a tape
+      p.players.push(player);
     } catch {
       // Audio unavailable: stay silent rather than crash a level.
     }
@@ -61,7 +68,9 @@ export function playSfx(name: Sfx, opts: { volume?: number; rate?: number; force
   p.next++;
   try {
     player.volume = opts.volume ?? 1;
-    if (opts.rate) player.setPlaybackRate(opts.rate);
+    // Always set the rate: players are pooled, so a sped-up play must not leak into the next one.
+    const rate = opts.rate ?? 1;
+    if (player.playbackRate !== rate) player.setPlaybackRate(rate);
     player.seekTo(0).catch(() => {});
     player.play();
   } catch {
@@ -71,5 +80,5 @@ export function playSfx(name: Sfx, opts: { volume?: number; rate?: number; force
 
 /** Warm up the most common sounds so the first tap has no latency. */
 export function preloadSfx(): void {
-  (['pluck', 'thud', 'chime', 'tick'] as Sfx[]).forEach((n) => pool(n));
+  (['pluck', 'wrong', 'chime', 'tick', 'star1', 'star2', 'star3', 'coin'] as Sfx[]).forEach((n) => pool(n));
 }
