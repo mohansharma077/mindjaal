@@ -5,7 +5,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { gameUiEvents, gameUiRects, type GameUiElement } from '../engine/events';
 import { useT } from '../i18n';
 import { useGame } from '../state/store';
-import { colors, radius } from '../theme';
+import { colors, gradients, radius, shadows } from '../theme';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
 import { Logo } from '../ui/Logo';
@@ -79,8 +79,10 @@ export function TopBar({ levelId, chapter, statusIcon, onBack, onHint, onPause, 
 
       <Measured element="threads">
         <PressableScale style={[styles.threads, statusIcon && styles.threadsTight]} onPress={() => press('threads')} accessibilityLabel={`${threads} ${t('threads')}`}>
-          <Icon name="spool" size={16} color={colors.gold} strokeWidth={1.6} />
-          <AppText variant="bodyStrong">
+          <View style={styles.spoolDot}>
+            <Icon name="spool" size={11} color={colors.onGold} strokeWidth={2.2} />
+          </View>
+          <AppText variant="bodyStrong" style={styles.num}>
             {threads}
           </AppText>
         </PressableScale>
@@ -97,8 +99,10 @@ export function TopBar({ levelId, chapter, statusIcon, onBack, onHint, onPause, 
         </PressableScale>
       </Measured>
       <Measured element="hint">
-        <PressableScale style={[icon, styles.hint]} onPress={() => press('hint', onHint)} accessibilityRole="button" accessibilityLabel={t('hint')}>
-          <Icon name="hint" size={21} color={colors.gold} />
+        <PressableScale style={icon} onPress={() => press('hint', onHint)} accessibilityRole="button" accessibilityLabel={t('hint')}>
+          <View style={styles.hintDisc}>
+            <Icon name="hint" size={19} color={colors.onGold} strokeWidth={2.1} />
+          </View>
         </PressableScale>
       </Measured>
     </View>
@@ -161,7 +165,16 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   icon: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
-  hint: {},
+  hintDisc: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.gold,
+    backgroundImage: gradients.gold,
+    boxShadow: shadows.goldSoft,
+  } as object,
   badge: {
     minWidth: 38,
     height: 30,
@@ -169,6 +182,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.goldSoft,
+    backgroundColor: colors.goldWash,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
@@ -182,8 +196,10 @@ const styles = StyleSheet.create({
   threads: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
     paddingHorizontal: 8,
     height: 44,
   },
+  spoolDot: { width: 20, height: 20, borderRadius: 10, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  num: { fontVariant: ['tabular-nums'] },
 });

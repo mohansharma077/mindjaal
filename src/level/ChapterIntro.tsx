@@ -6,7 +6,7 @@ import { useT } from '../i18n';
 import { chapters } from '../levels';
 import { playSfx } from '../services/audio';
 import { haptics } from '../services/haptics';
-import { chapterHues, colors, radius, type ChapterId } from '../theme';
+import { chapterHues, colors, gradients, radius, shadows, type ChapterId } from '../theme';
 import { AmbientNet } from '../ui/AmbientNet';
 import { AppText } from '../ui/AppText';
 import { Spindle } from '../ui/Spindle';
@@ -72,7 +72,7 @@ export function ChapterIntro({ chapter, onDone }: { chapter: ChapterId; onDone()
           <View style={styles.footer} pointerEvents="box-none">
             {last ? (
               <Animated.View entering={FadeIn.duration(400)}>
-                <Button label={t('chapterIntroCta')} onPress={onDone} />
+                <Button label={t('chapterIntroCta')} iconName="play" onPress={onDone} />
               </Animated.View>
             ) : (
               <AppText variant="caption" color={colors.mistFaint} center>
@@ -100,13 +100,15 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     paddingVertical: 18,
     paddingHorizontal: 20,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     borderWidth: 1,
-    backgroundColor: 'rgba(22,27,51,0.82)',
-  },
+    backgroundColor: 'rgba(22,27,51,0.86)',
+    backgroundImage: gradients.surface,
+    boxShadow: shadows.card,
+  } as object,
   line: { fontSize: 18, lineHeight: 26 },
   dots: { flexDirection: 'row', gap: 6 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.mistFaint },
   footer: { minHeight: 56, justifyContent: 'center', alignSelf: 'stretch' },
-  skip: { position: 'absolute', right: 16, paddingHorizontal: 12, height: 40, justifyContent: 'center' },
+  skip: { position: 'absolute', right: 16, paddingHorizontal: 16, height: 38, justifyContent: 'center', borderRadius: radius.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.stroke },
 });

@@ -6,7 +6,7 @@ import { useT, type UiKey } from '../i18n';
 import { playSfx } from '../services/audio';
 import { haptics } from '../services/haptics';
 import { useGame } from '../state/store';
-import { colors, radius, spring } from '../theme';
+import { colors, gradients, radius, shadows, spring } from '../theme';
 import { AppText } from '../ui/AppText';
 import { Icon } from '../ui/Icon';
 import { Button } from '../ui/Pressable';
@@ -32,8 +32,8 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
   const fade = useSharedValue(0);
 
   useEffect(() => {
-    y.value = withSpring(0, spring);
-    fade.value = withTiming(1, { duration: 200 });
+    y.set(withSpring(0, spring));
+    fade.set(withTiming(1, { duration: 200 }));
     playSfx('whoosh', { volume: 0.5 });
   }, [y, fade]);
 
@@ -58,13 +58,21 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('close')} />
       </Animated.View>
       <Animated.View style={[styles.sheet, sheet]}>
+        <View style={styles.grabber} />
         <View style={styles.header}>
-          <AppText variant="title" accessibilityRole="header">
-            {t('hints')}
-          </AppText>
-          <View style={styles.balance}>
-            <Icon name="spool" size={16} color={colors.gold} />
-            <AppText variant="bodyStrong" color={colors.gold}>
+          <View style={styles.flex}>
+            <AppText variant="headline" accessibilityRole="header">
+              {t('hints')}
+            </AppText>
+            <AppText variant="caption" color={colors.mistDim}>
+              {t('hintsSub')}
+            </AppText>
+          </View>
+          <View style={styles.balance} accessible accessibilityLabel={`${t('balance')}: ${threads} ${t('threads')}`}>
+            <View style={styles.spoolDot}>
+              <Icon name="spool" size={13} color={colors.onGold} strokeWidth={2.2} />
+            </View>
+            <AppText variant="bodyStrong" style={styles.num}>
               {threads}
             </AppText>
           </View>
@@ -78,7 +86,16 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
             return (
               <View key={tier} style={[styles.tier, open && styles.tierOpen]}>
                 <View style={styles.tierHead}>
-                  <AppText variant="label" color={open ? colors.gold : colors.mistDim}>
+                  <View style={[styles.tierNum, open && styles.tierNumOpen]}>
+                    {open ? (
+                      <Icon name="check" size={13} color={colors.onGold} strokeWidth={2.8} />
+                    ) : (
+                      <AppText variant="caption" color={next ? colors.gold : colors.mistFaint}>
+                        {tier}
+                      </AppText>
+                    )}
+                  </View>
+                  <AppText variant="label" color={open ? colors.gold : next ? colors.mist : colors.mistDim} style={styles.flex}>
                     {t(tierLabels[tier - 1])}
                   </AppText>
                   {!open && (
@@ -95,10 +112,11 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
                 ) : (
                   <Button
                     label={`${t('reveal')} · ${cost}`}
-                    kind={next ? 'primary' : 'ghost'}
+                    kind={next ? 'primary' : 'secondary'}
+                    size="sm"
+                    iconName={next ? 'sparkle' : 'lock'}
                     disabled={!next}
                     onPress={() => reveal(tier)}
-                    style={styles.revealBtn}
                   />
                 )}
               </View>
@@ -106,37 +124,50 @@ export function HintSheet({ levelId, hints, free, extra, onClose }: Props) {
           })}
         </ScrollView>
         {error && (
-          <AppText variant="caption" color={colors.rose} center>
-            {error}
-          </AppText>
+          <View style={styles.error} accessibilityLiveRegion="polite">
+            <AppText variant="caption" color={colors.rose} center>
+              {error}
+            </AppText>
+          </View>
         )}
-        <Button label={t('close')} kind="ghost" onPress={onClose} />
+        <Button label={t('close')} kind="secondary" size="md" onPress={onClose} />
       </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  backdrop: { backgroundColor: 'rgba(5,7,15,0.7)' },
+  backdrop: { backgroundColor: 'rgba(4,6,14,0.72)' },
   sheet: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
+    alignSelf: 'center',
     backgroundColor: colors.indigo,
-    borderTopLeftRadius: radius.lg,
-    borderTopRightRadius: radius.lg,
-    borderTopWidth: 1,
-    borderColor: colors.goldSoft,
+    backgroundImage: gradients.surface,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    borderWidth: 1,
+    borderBottomWidth: 0,
+    borderColor: colors.strokeHi,
+    boxShadow: shadows.float,
     padding: 20,
+    paddingTop: 10,
     paddingBottom: 32,
     gap: 14,
-  },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  balance: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tier: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, padding: 14, gap: 10 },
-  tierOpen: { borderColor: colors.goldSoft, backgroundColor: 'rgba(242,193,78,0.06)' },
-  tierHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  } as object,
+  grabber: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.line, marginBottom: 4 },
+  flex: { flex: 1 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
+  balance: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 36, paddingLeft: 4, paddingRight: 12, borderRadius: radius.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.stroke },
+  spoolDot: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  num: { fontVariant: ['tabular-nums'] },
+  tier: { borderRadius: radius.md + 2, borderWidth: 1, borderColor: colors.stroke, backgroundColor: 'rgba(255,255,255,0.03)', padding: 14, gap: 12 },
+  tierOpen: { borderColor: colors.goldSoft, backgroundColor: colors.goldWash },
+  tierHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tierNum: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line },
+  tierNumOpen: { backgroundColor: colors.gold, borderColor: colors.gold },
   cost: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  revealBtn: { minHeight: 42 },
+  error: { backgroundColor: colors.roseWash, borderRadius: radius.sm, paddingVertical: 8, paddingHorizontal: 12 },
 });

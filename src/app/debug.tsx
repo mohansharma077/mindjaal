@@ -8,7 +8,7 @@ import { useGame } from '../state/store';
 import { colors, radius } from '../theme';
 import { AmbientNet } from '../ui/AmbientNet';
 import { AppText } from '../ui/AppText';
-import { Icon } from '../ui/Icon';
+import { ScreenHeader } from '../ui/ScreenHeader';
 import { PressableScale } from '../ui/Pressable';
 import { Spindle, type SpindleMood } from '../ui/Spindle';
 
@@ -49,13 +49,7 @@ export default function DebugMenu() {
   return (
     <View style={styles.root}>
       <AmbientNet intensity={0.2} />
-      <View style={[styles.header, { paddingTop: insets.top + 4 }]}>
-        <PressableScale style={styles.iconBtn} onPress={() => router.back()} accessibilityLabel="Back">
-          <Icon name="back" size={22} />
-        </PressableScale>
-        <AppText variant="title">Debug</AppText>
-        <View style={styles.iconBtn} />
-      </View>
+      <ScreenHeader title="Debug" eyebrow="Dev only" />
       <ScrollView contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 40 }]}>
         <Section title="Flags">
           <Row label="Unlock all chapters">

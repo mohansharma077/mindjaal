@@ -74,6 +74,9 @@ export default function Splash() {
       <View style={styles.center} pointerEvents="none">
         <Animated.View style={[styles.logoPlate, logoStyle]}>
           <Logo size={44} />
+          <AppText variant="label" color={colors.mistDim} center style={styles.tagline}>
+            {t('tagline')}
+          </AppText>
         </Animated.View>
       </View>
       <Animated.View style={[styles.skip, hintStyle]} pointerEvents="none">
@@ -88,6 +91,14 @@ export default function Splash() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   center: { ...fill, alignItems: 'center', justifyContent: 'center' },
-  logoPlate: { backgroundColor: colors.ink, paddingHorizontal: 22, paddingVertical: 10, borderRadius: 20 },
+  logoPlate: {
+    alignItems: 'center',
+    backgroundColor: colors.ink,
+    paddingHorizontal: 26,
+    paddingVertical: 16,
+    borderRadius: 28,
+    boxShadow: '0px 0px 60px rgba(242,193,78,0.28)',
+  },
+  tagline: { marginTop: 10 },
   skip: { position: 'absolute', bottom: 48, alignSelf: 'center' },
 });

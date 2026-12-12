@@ -18,7 +18,7 @@ import { useT } from '../i18n';
 import { playSfx } from '../services/audio';
 import { haptics } from '../services/haptics';
 import type { SolveOutcome } from '../state/store';
-import { colors, radius, spring } from '../theme';
+import { colors, gradients, radius, shadows, spring } from '../theme';
 import { AppText } from '../ui/AppText';
 import { Button } from '../ui/Pressable';
 import { Icon } from '../ui/Icon';
@@ -226,18 +226,18 @@ export function SolveOverlay({ title, tries, outcome, reducedMotion, onNext, onM
         </AppText>
         {outcome.earned > 0 && (
           <View style={styles.earned}>
-            <Icon name="spool" size={16} color={colors.gold} />
+            <Icon name="spool" size={16} color={colors.gold} strokeWidth={2} />
             <AppText variant="bodyStrong" color={colors.gold}>
               {t('earned', { n: shownEarned })}
             </AppText>
           </View>
         )}
         <View style={styles.actions} pointerEvents={cardVisible || !reducedMotion ? 'auto' : 'none'}>
-          <Button label={t('share')} kind="ghost" onPress={onShare} style={styles.half} />
-          <Button label={hasNext ? t('next') : t('map')} onPress={hasNext ? onNext : onMap} style={styles.half} />
+          <Button label={t('share')} kind="secondary" iconName="share" onPress={onShare} style={styles.half} />
+          <Button label={hasNext ? t('next') : t('map')} trailing={hasNext ? 'chevron' : undefined} iconName={hasNext ? undefined : 'map'} onPress={hasNext ? onNext : onMap} style={styles.half} />
         </View>
         {hasNext && (
-          <Button label={t('map')} kind="ghost" onPress={onMap} style={styles.mapBtn} />
+          <Button label={t('map')} kind="text" size="sm" iconName="map" onPress={onMap} style={styles.mapBtn} />
         )}
       </Animated.View>
     </View>
@@ -251,16 +251,18 @@ const styles = StyleSheet.create({
     right: 16,
     bottom: 24,
     backgroundColor: colors.indigo,
-    borderRadius: radius.lg,
+    backgroundImage: gradients.surface,
+    borderRadius: radius.xl,
     borderWidth: 1,
     borderColor: colors.goldSoft,
+    boxShadow: shadows.float,
     padding: 24,
     alignItems: 'center',
     gap: 8,
-  },
+  } as object,
   buddy: { position: 'absolute', top: -92, left: 0, right: 0, alignItems: 'center' },
   stars: { width: 156, height: 48, marginVertical: 2 },
-  earned: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+  earned: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2, paddingVertical: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.goldWash },
   actions: { flexDirection: 'row', gap: 12, marginTop: 14, alignSelf: 'stretch' },
   half: { flex: 1 },
   mapBtn: { alignSelf: 'stretch', minHeight: 44, borderWidth: 0 },

@@ -25,10 +25,10 @@ import { solvedSet, useGame } from '../state/store';
 import { chapterHues, colors, radius, spring, type ChapterId } from '../theme';
 import { AmbientNet } from '../ui/AmbientNet';
 import { AppText } from '../ui/AppText';
-import { Icon } from '../ui/Icon';
 import { playSfx } from '../services/audio';
 import { haptics } from '../services/haptics';
-import { PressableScale } from '../ui/Pressable';
+import { IconButton } from '../ui/Pressable';
+import { ScreenHeader } from '../ui/ScreenHeader';
 
 const MIN_S = 0.42;
 const MAX_S = 2.2;
@@ -301,25 +301,21 @@ export default function MapScreen() {
         )}
       </View>
 
-      <View style={[styles.header, { paddingTop: insets.top + 4 }]} pointerEvents="box-none">
-        <PressableScale style={styles.iconBtn} onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))} accessibilityRole="button" accessibilityLabel={t('back')}>
-          <Icon name="back" size={22} />
-        </PressableScale>
-        <AppText variant="title" accessibilityRole="header">
-          {t('levelMap')}
-        </AppText>
-        <PressableScale style={styles.iconBtn} onPress={recentre} accessibilityRole="button" accessibilityLabel={t('mapRecenter')}>
-          <View style={styles.target}>
-            <View style={styles.targetDot} />
-          </View>
-        </PressableScale>
-      </View>
+      <View style={styles.headerShade} pointerEvents="none" />
+      <ScreenHeader
+        floating
+        title={t('levelMap')}
+        eyebrow={`${solved.size} / ${availableLevelIds.length}`}
+        right={<IconButton name="target" accessibilityLabel={t('mapRecenter')} onPress={recentre} />}
+      />
 
       {!touched && (
         <Animated.View exiting={FadeOut} style={[styles.helpWrap, { bottom: insets.bottom + 20 }]} pointerEvents="none">
-          <AppText variant="caption" center color={colors.mistDim}>
-            {t('mapHelp')} · {`${UNLOCK_THRESHOLD} / 10 → ${t('chapter')} +1`}
-          </AppText>
+          <View style={styles.helpPill}>
+            <AppText variant="caption" center color={colors.mistDim}>
+              {t('mapHelp')} · {`${UNLOCK_THRESHOLD} / 10 → ${t('chapter')} +1`}
+            </AppText>
+          </View>
         </Animated.View>
       )}
     </View>
@@ -355,7 +351,12 @@ function KnotNode({ id, boss, state, x, y, label }: { id: number; boss: boolean;
         accessibilityState={{ disabled: !playable }}
         accessibilityActions={[{ name: 'activate' }]}
         onAccessibilityAction={() => playable && router.push(`/level/${id}`)}
-        style={[styles.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: bg, borderColor: border, borderWidth: boss ? 2.5 : 1.5 }]}
+        style={[
+          styles.node,
+          { width: size, height: size, borderRadius: size / 2, backgroundColor: bg, borderColor: border, borderWidth: boss ? 2.5 : 1.5 },
+          state === 'solved' && styles.nodeSolved,
+          state === 'next' && styles.nodeNext,
+        ]}
       >
         {state === 'locked' ? (
           <LockGlyph />
@@ -373,32 +374,24 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ink },
   stage: { flex: 1 },
   world: { position: 'absolute', left: 0, top: 0, width: WORLD.w, height: WORLD.h, transformOrigin: 'left top' },
-  header: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 8,
-    paddingBottom: 4,
-  },
-  iconBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  target: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.6, borderColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
-  targetDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.gold },
+  headerShade: { position: 'absolute', left: 0, right: 0, top: 0, height: 140, backgroundImage: 'linear-gradient(180deg, rgba(11,15,30,0.92) 0%, rgba(11,15,30,0) 100%)' } as object,
   chapterLabel: {
     position: 'absolute',
     width: 220,
     paddingVertical: 8,
     paddingHorizontal: 10,
     borderRadius: radius.md,
-    backgroundColor: 'rgba(11,15,30,0.55)',
+    backgroundColor: 'rgba(11,15,30,0.6)',
+    borderWidth: 1,
+    borderColor: colors.stroke,
     gap: 1,
   },
-  helpWrap: { position: 'absolute', left: 24, right: 24 },
+  helpWrap: { position: 'absolute', left: 24, right: 24, alignItems: 'center' },
+  helpPill: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.stroke },
   nodeWrap: { position: 'absolute' },
   node: { alignItems: 'center', justifyContent: 'center' },
+  nodeSolved: { backgroundImage: 'linear-gradient(135deg, #FFE38E 0%, #F2C14E 50%, #E0A03A 100%)', boxShadow: '0px 4px 14px rgba(242,193,78,0.35)' } as object,
+  nodeNext: { boxShadow: '0px 0px 18px rgba(242,193,78,0.55)' } as object,
   lock: { width: 14, height: 16, alignItems: 'center' },
   lockShackle: { width: 9, height: 8, borderWidth: 1.6, borderBottomWidth: 0, borderColor: colors.mistFaint, borderTopLeftRadius: 5, borderTopRightRadius: 5 },
   lockBody: { width: 14, height: 9, borderRadius: 2, borderWidth: 1.6, borderColor: colors.mistFaint },
