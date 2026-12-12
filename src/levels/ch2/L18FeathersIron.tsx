@@ -16,6 +16,7 @@ const HANG = 90;
 
 /** Equal masses balance: the beam's resting tilt is zero. */
 export function restingTilt(leftKg: number, rightKg: number): number {
+  'worklet';
   return Math.atan2(rightKg - leftKg, leftKg + rightKg) * 0.6;
 }
 

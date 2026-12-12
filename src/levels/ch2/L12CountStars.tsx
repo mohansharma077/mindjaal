@@ -17,7 +17,10 @@ export const SCENE_STARS: [number, number, number][] = [
 export const STAR_ANSWER = SCENE_STARS.length + 1;
 export const CHOICES = [6, 7, 8, 9];
 const CHOICE_Y = 470;
-const choiceX = (i: number) => 60 + i * 80;
+function choiceX(i: number) {
+  'worklet';
+  return 60 + i * 80;
+}
 
 export function starPath(cx: number, cy: number, r: number): string {
   let d = '';

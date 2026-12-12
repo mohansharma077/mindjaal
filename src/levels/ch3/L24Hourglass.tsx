@@ -16,6 +16,7 @@ export const FLIP_ANGLE = (150 * Math.PI) / 180;
 
 /** Whether a rotation (radians, any sign, any number of turns) leaves the glass upside down. */
 export function isUpsideDown(angle: number): boolean {
+  'worklet';
   const a = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   return Math.abs(a - Math.PI) <= Math.PI - FLIP_ANGLE;
 }

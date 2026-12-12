@@ -48,8 +48,11 @@ export const PIPES: [number, number, 0 | 1][] = [
 ];
 
 /** Water arrival distance at every node (Dijkstra over open pipes). Infinity = never. */
-export function arrival(nodes = NODES, pipes = PIPES, source = 0): number[] {
+export function arrival(nodesIn?: typeof NODES, pipesIn?: typeof PIPES, source = 0): number[] {
   'worklet';
+  // Defaults inside the body: worklets don't capture names used only in parameter defaults.
+  const nodes = nodesIn ?? NODES;
+  const pipes = pipesIn ?? PIPES;
   const n = nodes.length;
   const d: number[] = [];
   const seen: boolean[] = [];

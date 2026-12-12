@@ -18,8 +18,10 @@ const SIDE = { top: 236, h: 110, ry: 26 };
  * A swipe from a to b cuts the cake (top view) if it runs right across it,
  * close to the centre. Returns the cut's angle in [0, π), or null.
  */
-export function topCutAngle(ax: number, ay: number, bx: number, by: number, c = CAKE): number | null {
+export function topCutAngle(ax: number, ay: number, bx: number, by: number, cake?: { x: number; y: number; r: number }): number | null {
   'worklet';
+  // Default inside the body: worklets don't capture names used only in parameter defaults.
+  const c = cake ?? CAKE;
   const dx = bx - ax;
   const dy = by - ay;
   const len = Math.hypot(dx, dy);
@@ -46,6 +48,7 @@ export function cutAngleGap(a: number, b: number): number {
 
 /** Pieces after `top` centred, distinct diameter cuts and `layers` horizontal cuts. */
 export function cakePieces(top: number, layers: number): number {
+  'worklet';
   return (top === 0 ? 1 : top * 2) * (layers + 1);
 }
 

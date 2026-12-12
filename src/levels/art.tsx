@@ -93,9 +93,11 @@ export function Stars({ clock, opacity, count = 40, area = { x: 0, y: 0, w: DW, 
 
 /** Rounded blob path helper: an ellipse as an SVG path string. */
 export function ellipse(cx: number, cy: number, rx: number, ry: number): string {
+  'worklet';
   return `M ${cx - rx} ${cy} A ${rx} ${ry} 0 1 0 ${cx + rx} ${cy} A ${rx} ${ry} 0 1 0 ${cx - rx} ${cy} Z`;
 }
 
 export function roundRect(x: number, y: number, w: number, h: number, r: number): string {
+  'worklet';
   return `M ${x + r} ${y} L ${x + w - r} ${y} Q ${x + w} ${y} ${x + w} ${y + r} L ${x + w} ${y + h - r} Q ${x + w} ${y + h} ${x + w - r} ${y + h} L ${x + r} ${y + h} Q ${x} ${y + h} ${x} ${y + h - r} L ${x} ${y + r} Q ${x} ${y} ${x + r} ${y} Z`;
 }
