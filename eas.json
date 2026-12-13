@@ -24,10 +24,12 @@
     "production": {
       "autoIncrement": true,
       "android": {
-        "buildType": "app-bundle"
+        "buildType": "app-bundle",
+        "gradleCommand": ":app:bundleRelease --max-workers=1"
       },
       "env": {
-        "CMAKE_BUILD_PARALLEL_LEVEL": "2"
+        "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+        "GRADLE_OPTS": "-Dorg.gradle.jvmargs=\"-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8\" -Dorg.gradle.parallel=false -Dorg.gradle.daemon=false -Dkotlin.daemon.jvm.options=-Xmx1g"
       }
     }
   },

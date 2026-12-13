@@ -44,6 +44,12 @@ function ThirstyFlower({ host }: { host: LevelHost }) {
   const tapWrong = (x: number, y: number) => host.onWrong({ x, y });
   const tick = () => host.haptics.tick();
 
+  // Defined before makeRain: a worklet captures the helpers it uses when it's created.
+  const fromCloud = () => {
+    'worklet';
+    const f = scene.frame.value;
+    return { x: cx.value * f.s + f.ox, y: (cy.value + 60) * f.s + f.oy };
+  };
   const makeRain = () => {
     'worklet';
     if (clock.value - rainT0.value < 2.2 || done.value) return;
@@ -56,11 +62,6 @@ function ThirstyFlower({ host }: { host: LevelHost }) {
     }
     const v = fromCloud();
     scheduleOnRN(onRain, hit, v.x, v.y);
-  };
-  const fromCloud = () => {
-    'worklet';
-    const f = scene.frame.value;
-    return { x: cx.value * f.s + f.ox, y: (cy.value + 60) * f.s + f.oy };
   };
 
   const pinch = Gesture.Pinch()
