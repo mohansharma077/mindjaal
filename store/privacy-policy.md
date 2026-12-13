@@ -44,4 +44,4 @@ If this policy ever changes, the new version will be posted at this same address
 
 ## Contact
 
-Questions about privacy: **[your contact email]**
+Questions about privacy: sharmamohan0707@gmail.com
