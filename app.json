@@ -22,9 +22,15 @@
       "package": "com.mindjaal.game",
       "permissions": [
         "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "web": {
@@ -38,7 +44,9 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "MindJaal listens for a soft blow on the microphone in one puzzle. Audio is measured on-device and never recorded or uploaded."
+          "microphonePermission": "MindJaal listens for a soft blow on the microphone in one puzzle. Audio is measured on-device and never recorded or uploaded.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
         }
       ],
       [
